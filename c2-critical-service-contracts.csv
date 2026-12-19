@@ -1,0 +1,14 @@
+module,service,operation,invariant,blockers,status
+cg_platform,ResourceRegistry,resolve typed UUID and exact revision,"Reject missing, wrong-type or retired target; locator is rebuildable",B5-05 B5-06,design candidate; runtime unverified
+cg_identity,AccessPolicy,evaluate actor/action/resource/field/purpose,Deny default; recheck at commit; no transitive delegation,B5-05,design candidate; runtime unverified
+cg_rights,RightsEvaluator,"evaluate license, consent and jurisdiction",All applicable mandatory restrictions must pass; entitlement cannot override,B5-14,design candidate; runtime unverified
+cg_platform,InventoryTransaction,"reserve, release, move, reconcile","Lock positions in UUID order; verify unit, lot, balance, quarantine; ledger and outbox atomic",B5-03 B5-04,design candidate; runtime unverified
+cg_platform,CommandReceipt,claim scoped command key,Unique principal/command/key; same digest returns prior authorized result; mismatch rejects,B5-04,design candidate; runtime unverified
+cg_platform,Outbox,append event and deliver,Commit event with mutation; lease delivery; consumer dedupe; bounded retries and dead letter,B5-13,design candidate; runtime unverified
+cg_evidence,ObservationWriter,append and correct evidence,Typed value and original unit; lock correction chain; reject cycles; preserve source and time,B5-17,design candidate; runtime unverified
+cg_evidence,ForecastRegistry,register prediction and score,"Pin model and input revisions; compare compatible variable, space, interval and unit; no future leakage",B5-17,design candidate; runtime unverified
+cg_devices,DeviceGateway,dispatch and reconcile command,Persist UUID before send; expire before dispatch; unknown effect blocks unsafe retry; local interlock independent,B5-09 B5-10,design candidate; runtime unverified
+cg_community,EventRegistration,register or cancel,Lock event capacity and active registration; waitlist promotion under same lock,B5-16,design candidate; runtime unverified
+cg_operations,BillingGateway,reconcile provider event,Verify signature and unique provider event; exact currency; allocations cannot exceed settled amount,B5-11,design candidate; runtime unverified
+cg_spatial,SpatialAccess,resolve audience geometry,Filter before search/count; invalidate on policy or source change; no exact fallback,B5-12,design candidate; runtime unverified
+cg_portability,RestoreCoordinator,preview and restore,"Verify chain, digest and target lock; replay independent deletion/revocation ledger before activation",B5-08 B5-14 B5-15,design candidate; runtime unverified

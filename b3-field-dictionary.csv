@@ -1,0 +1,285 @@
+table,field,definition,status
+cg_consent,id,uuid PRIMARY KEY,prototype declaration; ALTER changes take precedence
+cg_consent,subject_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_consent,actor_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_consent,purpose,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_consent,recipient_uuid,uuid,prototype declaration; ALTER changes take precedence
+cg_consent,scope,jsonb NOT NULL,prototype declaration; ALTER changes take precedence
+cg_consent,policy_version,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_consent,expires_at,timestamptz,prototype declaration; ALTER changes take precedence
+cg_consent,withdrawn_at,timestamptz,prototype declaration; ALTER changes take precedence
+cg_external_identity,id,uuid PRIMARY KEY,prototype declaration; ALTER changes take precedence
+cg_external_identity,provider,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_external_identity,namespace,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_external_identity,external_key,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_external_identity,resource_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_forecast,id,uuid PRIMARY KEY,prototype declaration; ALTER changes take precedence
+cg_forecast,provider,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_forecast,model_version,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_forecast,issued_at,timestamptz NOT NULL,prototype declaration; ALTER changes take precedence
+cg_forecast,valid_from,timestamptz NOT NULL,prototype declaration; ALTER changes take precedence
+cg_forecast,valid_until,timestamptz NOT NULL CHECK (valid_until > valid_from),prototype declaration; ALTER changes take precedence
+cg_forecast,variable,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_forecast,unit,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_forecast,value_json,jsonb NOT NULL,prototype declaration; ALTER changes take precedence
+cg_equipment_loan,id,uuid PRIMARY KEY,prototype declaration; ALTER changes take precedence
+cg_equipment_loan,asset_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_equipment_loan,borrower_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_equipment_loan,valid_from,timestamptz NOT NULL,prototype declaration; ALTER changes take precedence
+cg_equipment_loan,valid_until,timestamptz NOT NULL CHECK (valid_until > valid_from),prototype declaration; ALTER changes take precedence
+cg_equipment_loan,state,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_observation,id,uuid PRIMARY KEY,prototype declaration; ALTER changes take precedence
+cg_observation,subject_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_observation,subject_type,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_observation,observed_at,timestamptz NOT NULL,prototype declaration; ALTER changes take precedence
+cg_observation,ingested_at,timestamptz NOT NULL,prototype declaration; ALTER changes take precedence
+cg_observation,method_version,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_observation,value_json,jsonb NOT NULL,prototype declaration; ALTER changes take precedence
+cg_observation,unit,text,prototype declaration; ALTER changes take precedence
+cg_observation,quality,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_observation,supersedes_uuid,uuid,prototype declaration; ALTER changes take precedence
+cg_device_command,id,uuid PRIMARY KEY,prototype declaration; ALTER changes take precedence
+cg_device_command,channel_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_device_command,policy_revision_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_device_command,actor_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_device_command,expires_at,timestamptz NOT NULL,prototype declaration; ALTER changes take precedence
+cg_device_command,state,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_device_command,idempotency_key,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_device_command,payload_digest,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_device_command,acknowledged_at,timestamptz,prototype declaration; ALTER changes take precedence
+cg_device_command,verified_at,timestamptz,prototype declaration; ALTER changes take precedence
+cg_seed_lot,id,uuid PRIMARY KEY,prototype declaration; ALTER changes take precedence
+cg_seed_lot,accession_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_seed_lot,quantity_unit,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_seed_lot,on_hand,"numeric(24,9) NOT NULL CHECK (on_hand >= 0)",prototype declaration; ALTER changes take precedence
+cg_seed_lot,quarantined,"numeric(24,9) NOT NULL CHECK (quarantined >= 0 AND quarantined <= on_hand)",prototype declaration; ALTER changes take precedence
+cg_stock_movement,id,uuid PRIMARY KEY,prototype declaration; ALTER changes take precedence
+cg_stock_movement,source_position,uuid,prototype declaration; ALTER changes take precedence
+cg_stock_movement,destination_position,uuid,prototype declaration; ALTER changes take precedence
+cg_stock_movement,external_boundary,text,prototype declaration; ALTER changes take precedence
+cg_stock_movement,quantity,"numeric(24,9) NOT NULL CHECK (quantity > 0)",prototype declaration; ALTER changes take precedence
+cg_stock_movement,unit,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_stock_movement,reversal_of,uuid,prototype declaration; ALTER changes take precedence
+cg_stock_movement,posted_at,timestamptz NOT NULL,prototype declaration; ALTER changes take precedence
+cg_reservation,id,uuid PRIMARY KEY,prototype declaration; ALTER changes take precedence
+cg_reservation,lot_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_reservation,quantity,"numeric(24,9) NOT NULL CHECK (quantity > 0)",prototype declaration; ALTER changes take precedence
+cg_reservation,fulfilled,"numeric(24,9) NOT NULL DEFAULT 0 CHECK (fulfilled >= 0 AND fulfilled <= quantity)",prototype declaration; ALTER changes take precedence
+cg_reservation,expires_at,timestamptz NOT NULL,prototype declaration; ALTER changes take precedence
+cg_reservation,state,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_plot_allocation,id,uuid PRIMARY KEY,prototype declaration; ALTER changes take precedence
+cg_plot_allocation,plot_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_plot_allocation,principal_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_plot_allocation,valid_from,timestamptz NOT NULL,prototype declaration; ALTER changes take precedence
+cg_plot_allocation,valid_until,timestamptz NOT NULL CHECK (valid_until > valid_from),prototype declaration; ALTER changes take precedence
+cg_plot_allocation,state,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_spatial_representation,id,uuid PRIMARY KEY,prototype declaration; ALTER changes take precedence
+cg_spatial_representation,source_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_spatial_representation,source_revision_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_spatial_representation,audience,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_spatial_representation,geom,"geometry(Geometry,4326) NOT NULL",prototype declaration; ALTER changes take precedence
+cg_spatial_representation,policy_version,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_resource_role,id,uuid PRIMARY KEY,prototype declaration; ALTER changes take precedence
+cg_resource_role,resource_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_resource_role,account_uuid,uuid,prototype declaration; ALTER changes take precedence
+cg_resource_role,organization_uuid,uuid,prototype declaration; ALTER changes take precedence
+cg_resource_role,role,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_resource_role,valid_from,timestamptz NOT NULL,prototype declaration; ALTER changes take precedence
+cg_resource_role,valid_until,timestamptz,prototype declaration; ALTER changes take precedence
+cg_telemetry_reading,id,uuid PRIMARY KEY,prototype declaration; ALTER changes take precedence
+cg_telemetry_reading,channel_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_telemetry_reading,observed_at,timestamptz NOT NULL,prototype declaration; ALTER changes take precedence
+cg_telemetry_reading,ingested_at,timestamptz NOT NULL,prototype declaration; ALTER changes take precedence
+cg_telemetry_reading,value,numeric,prototype declaration; ALTER changes take precedence
+cg_telemetry_reading,unit,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_telemetry_reading,quality,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_telemetry_reading,calibration_uuid,uuid,prototype declaration; ALTER changes take precedence
+cg_audit_event,id,uuid PRIMARY KEY,prototype declaration; ALTER changes take precedence
+cg_audit_event,actor_uuid,uuid,prototype declaration; ALTER changes take precedence
+cg_audit_event,subject_uuid,uuid,prototype declaration; ALTER changes take precedence
+cg_audit_event,subject_type,text,prototype declaration; ALTER changes take precedence
+cg_audit_event,action,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_audit_event,occurred_at,timestamptz NOT NULL,prototype declaration; ALTER changes take precedence
+cg_audit_event,correlation_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_audit_event,outcome,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_audit_event,evidence,jsonb NOT NULL,prototype declaration; ALTER changes take precedence
+cg_job,id,uuid PRIMARY KEY,prototype declaration; ALTER changes take precedence
+cg_job,requester_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_job,kind,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_job,state,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_job,requested_at,timestamptz NOT NULL,prototype declaration; ALTER changes take precedence
+cg_job,request_digest,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_job,attempt_count,integer NOT NULL CHECK (attempt_count >= 0),prototype declaration; ALTER changes take precedence
+cg_access_grant,id,uuid PRIMARY KEY,prototype declaration; ALTER changes take precedence
+cg_access_grant,resource_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_access_grant,principal_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_access_grant,principal_type,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_access_grant,grantor_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_access_grant,scope,jsonb NOT NULL,prototype declaration; ALTER changes take precedence
+cg_access_grant,valid_from,timestamptz NOT NULL,prototype declaration; ALTER changes take precedence
+cg_access_grant,valid_until,timestamptz,prototype declaration; ALTER changes take precedence
+cg_access_grant,revoked_at,timestamptz,prototype declaration; ALTER changes take precedence
+cg_rights_grant,id,uuid PRIMARY KEY,prototype declaration; ALTER changes take precedence
+cg_rights_grant,resource_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_rights_grant,revision_key,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_rights_grant,grantor_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_rights_grant,grantee_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_rights_grant,scope,jsonb NOT NULL,prototype declaration; ALTER changes take precedence
+cg_rights_grant,valid_from,timestamptz NOT NULL,prototype declaration; ALTER changes take precedence
+cg_rights_grant,valid_until,timestamptz,prototype declaration; ALTER changes take precedence
+cg_rights_grant,revoked_at,timestamptz,prototype declaration; ALTER changes take precedence
+cg_agreement_acceptance,id,uuid PRIMARY KEY,prototype declaration; ALTER changes take precedence
+cg_agreement_acceptance,agreement_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_agreement_acceptance,revision_key,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_agreement_acceptance,actor_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_agreement_acceptance,represented_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_agreement_acceptance,accepted_at,timestamptz NOT NULL,prototype declaration; ALTER changes take precedence
+cg_agreement_acceptance,digest,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_staged_record,id,uuid PRIMARY KEY,prototype declaration; ALTER changes take precedence
+cg_staged_record,import_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_staged_record,source_key,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_staged_record,payload,jsonb NOT NULL,prototype declaration; ALTER changes take precedence
+cg_staged_record,payload_digest,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_staged_record,rights_state,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_staged_record,review_state,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_staged_record,received_at,timestamptz NOT NULL,prototype declaration; ALTER changes take precedence
+cg_import_change,id,uuid PRIMARY KEY,prototype declaration; ALTER changes take precedence
+cg_import_change,import_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_import_change,staged_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_import_change,target_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_import_change,before_revision,text,prototype declaration; ALTER changes take precedence
+cg_import_change,after_revision,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_import_change,applied_at,timestamptz NOT NULL,prototype declaration; ALTER changes take precedence
+cg_import_change,actor_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_spatial_feature,id,uuid PRIMARY KEY,prototype declaration; ALTER changes take precedence
+cg_spatial_feature,subject_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_spatial_feature,revision_key,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_spatial_feature,geom,"geometry(Geometry,4326) NOT NULL",prototype declaration; ALTER changes take precedence
+cg_spatial_feature,source_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_spatial_feature,captured_at,timestamptz NOT NULL,prototype declaration; ALTER changes take precedence
+cg_automation_run,id,uuid PRIMARY KEY,prototype declaration; ALTER changes take precedence
+cg_automation_run,rule_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_automation_run,rule_revision,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_automation_run,trigger_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_automation_run,started_at,timestamptz NOT NULL,prototype declaration; ALTER changes take precedence
+cg_automation_run,state,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_automation_run,finished_at,timestamptz,prototype declaration; ALTER changes take precedence
+cg_batch_input,id,uuid PRIMARY KEY,prototype declaration; ALTER changes take precedence
+cg_batch_input,batch_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_batch_input,material_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_batch_input,movement_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_batch_input,quantity,"numeric(24,9) NOT NULL CHECK (quantity > 0)",prototype declaration; ALTER changes take precedence
+cg_batch_input,unit,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_batch_input,recorded_at,timestamptz NOT NULL,prototype declaration; ALTER changes take precedence
+cg_dosing_event,id,uuid PRIMARY KEY,prototype declaration; ALTER changes take precedence
+cg_dosing_event,reservoir_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_dosing_event,command_uuid,uuid,prototype declaration; ALTER changes take precedence
+cg_dosing_event,formula_revision,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_dosing_event,planned_quantity,"numeric(24,9) NOT NULL CHECK (planned_quantity > 0)",prototype declaration; ALTER changes take precedence
+cg_dosing_event,actual_quantity,"numeric(24,9) CHECK (actual_quantity >= 0)",prototype declaration; ALTER changes take precedence
+cg_dosing_event,unit,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_dosing_event,state,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_dosing_event,occurred_at,timestamptz NOT NULL,prototype declaration; ALTER changes take precedence
+cg_harvest_lot,id,uuid PRIMARY KEY,prototype declaration; ALTER changes take precedence
+cg_harvest_lot,planting_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_harvest_lot,harvested_at,timestamptz NOT NULL,prototype declaration; ALTER changes take precedence
+cg_harvest_lot,position_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_harvest_lot,grade,text,prototype declaration; ALTER changes take precedence
+cg_pantry_lot,id,uuid PRIMARY KEY,prototype declaration; ALTER changes take precedence
+cg_pantry_lot,material_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_pantry_lot,position_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_pantry_lot,received_at,timestamptz NOT NULL,prototype declaration; ALTER changes take precedence
+cg_pantry_lot,expires_at,timestamptz,prototype declaration; ALTER changes take precedence
+cg_registration,id,uuid PRIMARY KEY,prototype declaration; ALTER changes take precedence
+cg_registration,event_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_registration,participant_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_registration,state,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_registration,registered_at,timestamptz NOT NULL,prototype declaration; ALTER changes take precedence
+cg_collection_item,id,uuid PRIMARY KEY,prototype declaration; ALTER changes take precedence
+cg_collection_item,collection_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_collection_item,asset_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_collection_item,revision_key,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_collection_item,ordinal,integer NOT NULL CHECK (ordinal >= 0),prototype declaration; ALTER changes take precedence
+cg_media_reference,id,uuid PRIMARY KEY,prototype declaration; ALTER changes take precedence
+cg_media_reference,subject_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_media_reference,subject_revision,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_media_reference,asset_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_media_reference,asset_revision,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_media_reference,role,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_contributor,id,uuid PRIMARY KEY,prototype declaration; ALTER changes take precedence
+cg_contributor,publication_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_contributor,revision_key,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_contributor,principal_uuid,uuid,prototype declaration; ALTER changes take precedence
+cg_contributor,external_name,text,prototype declaration; ALTER changes take precedence
+cg_contributor,role,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_contributor,attribution,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_publication_embed,id,uuid PRIMARY KEY,prototype declaration; ALTER changes take precedence
+cg_publication_embed,publication_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_publication_embed,revision_key,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_publication_embed,target_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_publication_embed,target_revision,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_publication_embed,role,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_assessment_attempt,id,uuid PRIMARY KEY,prototype declaration; ALTER changes take precedence
+cg_assessment_attempt,enrollment_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_assessment_attempt,assessment_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_assessment_attempt,assessment_revision,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_assessment_attempt,attempt_no,integer NOT NULL CHECK (attempt_no > 0),prototype declaration; ALTER changes take precedence
+cg_assessment_attempt,submitted_at,timestamptz,prototype declaration; ALTER changes take precedence
+cg_assessment_attempt,score,"numeric(12,4)",prototype declaration; ALTER changes take precedence
+cg_assessment_attempt,state,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_restore_conflict,id,uuid PRIMARY KEY,prototype declaration; ALTER changes take precedence
+cg_restore_conflict,restore_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_restore_conflict,target_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_restore_conflict,expected_revision,text,prototype declaration; ALTER changes take precedence
+cg_restore_conflict,actual_revision,text,prototype declaration; ALTER changes take precedence
+cg_restore_conflict,resolution,text,prototype declaration; ALTER changes take precedence
+cg_restore_conflict,resolved_by,uuid,prototype declaration; ALTER changes take precedence
+cg_restore_conflict,resolved_at,timestamptz,prototype declaration; ALTER changes take precedence
+cg_sync_conflict,id,uuid PRIMARY KEY,prototype declaration; ALTER changes take precedence
+cg_sync_conflict,sync_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_sync_conflict,target_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_sync_conflict,base_revision,text,prototype declaration; ALTER changes take precedence
+cg_sync_conflict,server_revision,text,prototype declaration; ALTER changes take precedence
+cg_sync_conflict,client_digest,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_sync_conflict,resolution,text,prototype declaration; ALTER changes take precedence
+cg_sync_conflict,resolved_at,timestamptz,prototype declaration; ALTER changes take precedence
+cg_transfer,id,uuid PRIMARY KEY,prototype declaration; ALTER changes take precedence
+cg_transfer,sender_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_transfer,recipient_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_transfer,state,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_transfer,created_at,timestamptz NOT NULL,prototype declaration; ALTER changes take precedence
+cg_transfer,completed_at,timestamptz,prototype declaration; ALTER changes take precedence
+cg_regulatory_decision,id,uuid PRIMARY KEY,prototype declaration; ALTER changes take precedence
+cg_regulatory_decision,subject_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_regulatory_decision,jurisdiction_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_regulatory_decision,rule_revision,text,prototype declaration; ALTER changes take precedence
+cg_regulatory_decision,decision,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_regulatory_decision,evaluated_at,timestamptz NOT NULL,prototype declaration; ALTER changes take precedence
+cg_regulatory_decision,evidence,jsonb NOT NULL,prototype declaration; ALTER changes take precedence
+cg_material_usage,id,uuid PRIMARY KEY,prototype declaration; ALTER changes take precedence
+cg_material_usage,subject_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_material_usage,movement_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_material_usage,quantity,"numeric(24,9) NOT NULL CHECK (quantity > 0)",prototype declaration; ALTER changes take precedence
+cg_material_usage,unit,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_material_usage,used_at,timestamptz NOT NULL,prototype declaration; ALTER changes take precedence
+cg_inventory_position,id,uuid PRIMARY KEY,prototype declaration; ALTER changes take precedence
+cg_inventory_position,lot_type,"text NOT NULL CHECK (lot_type IN ('seed','harvest','pantry','material'))",prototype declaration; ALTER changes take precedence
+cg_inventory_position,lot_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_inventory_position,unit,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_inventory_position,on_hand,"numeric(24,9) NOT NULL CHECK (on_hand >= 0)",prototype declaration; ALTER changes take precedence
+cg_inventory_position,reserved,"numeric(24,9) NOT NULL DEFAULT 0 CHECK (reserved >= 0)",prototype declaration; ALTER changes take precedence
+cg_inventory_position,quarantined_unreserved,"numeric(24,9) NOT NULL DEFAULT 0 CHECK (quarantined_unreserved >= 0)",prototype declaration; ALTER changes take precedence
+cg_command_receipt,principal_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_command_receipt,command_kind,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_command_receipt,request_key,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_command_receipt,payload_digest,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_command_receipt,result_uuid,uuid,prototype declaration; ALTER changes take precedence
+cg_command_receipt,created_at,"timestamptz NOT NULL, PRIMARY KEY(principal_uuid,command_kind,request_key)",prototype declaration; ALTER changes take precedence
+cg_outbox,id,uuid PRIMARY KEY,prototype declaration; ALTER changes take precedence
+cg_outbox,event_type,text NOT NULL,prototype declaration; ALTER changes take precedence
+cg_outbox,schema_version,integer NOT NULL CHECK(schema_version > 0),prototype declaration; ALTER changes take precedence
+cg_outbox,subject_uuid,uuid NOT NULL,prototype declaration; ALTER changes take precedence
+cg_outbox,payload,jsonb NOT NULL,prototype declaration; ALTER changes take precedence
+cg_outbox,occurred_at,timestamptz NOT NULL,prototype declaration; ALTER changes take precedence
+cg_outbox,published_at,timestamptz,prototype declaration; ALTER changes take precedence
+cg_outbox,attempts,integer NOT NULL DEFAULT 0 CHECK(attempts >= 0),prototype declaration; ALTER changes take precedence

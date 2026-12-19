@@ -1,0 +1,229 @@
+resource,steward,storage_candidate,base,coverage,status,write_authority
+Configuration,cg_platform,Drupal configuration,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_platform
+ResourceIdentity,cg_platform,Drupal core,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_platform
+Revision,cg_platform,Drupal core,,domain fields proposed,C1 proposed; owner-only writes,cg_platform
+AuditEvent,cg_platform,specialized PostgreSQL,,domain fields proposed,C1 proposed; owner-only writes,cg_platform
+Unit,cg_platform,Drupal configuration,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_platform
+Job,cg_platform,specialized PostgreSQL,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_platform
+Translation,cg_platform,Drupal core,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_platform
+Dashboard,cg_platform,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_platform
+InterfaceContract,cg_platform,versioned artifact,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_platform
+FeatureFlag,cg_platform,Drupal configuration,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_platform
+DesignToken,cg_platform,versioned artifact,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_platform
+TestResult,cg_platform,versioned artifact,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_platform
+Account,cg_identity,Drupal core,,domain fields proposed,C1 proposed; owner-only writes,cg_identity
+Profile,cg_identity,Drupal core,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_identity
+Organization,cg_identity,contributed candidate,,domain fields proposed,C1 proposed; owner-only writes,cg_identity
+Membership,cg_identity,contributed candidate,,domain fields proposed,C1 proposed; owner-only writes,cg_identity
+AccessGrant,cg_identity,specialized PostgreSQL,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_identity
+IdentityConnection,cg_identity,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_identity
+SecurityCredential,cg_identity,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_identity
+PrivacyPreference,cg_identity,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_identity
+AccountRequest,cg_identity,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_identity
+GuardianLink,cg_identity,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_identity
+Delegation,cg_identity,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_identity
+License,cg_rights,custom Drupal content entity,,domain fields proposed,C1 proposed; owner-only writes,cg_rights
+RightsPolicy,cg_rights,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_rights
+Provenance,cg_rights,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_rights
+RightsGrant,cg_rights,specialized PostgreSQL,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_rights
+Agreement,cg_rights,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_rights
+AgreementAcceptance,cg_rights,specialized PostgreSQL,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_rights
+Consent,cg_rights,specialized PostgreSQL,,domain fields proposed,C1 proposed; owner-only writes,cg_rights
+RightsCase,cg_rights,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_rights
+Attribution,cg_rights,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_rights
+Source,cg_knowledge,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_knowledge
+ImportRun,cg_knowledge,custom Drupal content entity,,domain fields proposed,C1 proposed; owner-only writes,cg_knowledge
+StagedRecord,cg_knowledge,specialized PostgreSQL,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_knowledge
+ExternalIdentity,cg_knowledge,specialized PostgreSQL,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_knowledge
+ReviewCase,cg_knowledge,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_knowledge
+KnowledgePackage,cg_knowledge,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_knowledge
+PackageRelease,cg_knowledge,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_knowledge
+ImportChange,cg_knowledge,specialized PostgreSQL,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_knowledge
+Taxon,cg_knowledge,custom Drupal content entity,,domain fields proposed,C1 proposed; owner-only writes,cg_knowledge
+TaxonName,cg_knowledge,custom Drupal content entity,,domain fields proposed,C1 proposed; owner-only writes,cg_knowledge
+Cultivar,cg_knowledge,custom Drupal content entity,,domain fields proposed,C1 proposed; owner-only writes,cg_knowledge
+Accession,cg_knowledge,custom Drupal content entity,,domain fields proposed,C1 proposed; owner-only writes,cg_knowledge
+TraitDefinition,cg_knowledge,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_knowledge
+TraitAssertion,cg_knowledge,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_knowledge
+BiologicalRelation,cg_knowledge,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_knowledge
+PlantPart,cg_knowledge,Drupal core,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_knowledge
+Location,cg_spatial,custom Drupal content entity,,domain fields proposed,C1 proposed; owner-only writes,cg_spatial
+SpatialLayer,cg_spatial,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_spatial
+SpatialFeature,cg_spatial,specialized PostgreSQL,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_spatial
+ClimateObservation,cg_spatial,typed extension,Observation,identity/reference skeleton only,C1 proposed; base owner persists shared identity; domain steward validates extension,cg_evidence
+Forecast,cg_evidence,specialized PostgreSQL,,domain fields proposed,C1 proposed; owner-only writes,cg_evidence
+SpatialAnalysis,cg_spatial,derived projection,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_spatial
+SpatialAlert,cg_spatial,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_spatial
+Garden,cg_cultivation,custom Drupal content entity,,domain fields proposed,C1 proposed; owner-only writes,cg_cultivation
+GrowingSpace,cg_cultivation,custom Drupal content entity,,domain fields proposed,C1 proposed; owner-only writes,cg_cultivation
+Planting,cg_cultivation,custom Drupal content entity,,domain fields proposed,C1 proposed; owner-only writes,cg_cultivation
+Layout,cg_cultivation,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_cultivation
+CropPlan,cg_cultivation,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_cultivation
+PropagationEvent,cg_cultivation,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_cultivation
+PlantObservation,cg_cultivation,typed extension,Observation,identity/reference skeleton only,C1 proposed; base owner persists shared identity; domain steward validates extension,cg_evidence
+GardenJournal,cg_cultivation,Drupal core,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_cultivation
+DesignTemplate,cg_cultivation,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_cultivation
+MaterialList,cg_cultivation,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_cultivation
+TaskTemplate,cg_automation,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_automation
+Task,cg_automation,custom Drupal content entity,,domain fields proposed,C1 proposed; owner-only writes,cg_automation
+Calendar,cg_automation,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_automation
+CalendarEntry,cg_automation,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_automation
+Notification,cg_automation,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_automation
+AutomationRule,cg_automation,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_automation
+AutomationRun,cg_automation,specialized PostgreSQL,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_automation
+EmergencyPlan,cg_automation,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_automation
+SoilSample,cg_cultivation,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_cultivation
+LabResult,cg_cultivation,typed extension,Observation,identity/reference skeleton only,C1 proposed; base owner persists shared identity; domain steward validates extension,cg_evidence
+SoilTreatment,cg_cultivation,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_cultivation
+CompostBatch,cg_cultivation,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_cultivation
+BatchInput,cg_cultivation,specialized PostgreSQL,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_cultivation
+BatchObservation,cg_cultivation,typed extension,Observation,identity/reference skeleton only,C1 proposed; base owner persists shared identity; domain steward validates extension,cg_evidence
+MediaFormula,cg_cultivation,typed extension,Formulation,identity/reference skeleton only,C1 proposed; base owner persists shared identity; domain steward validates extension,cg_platform
+GrowingMediaBatch,cg_cultivation,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_cultivation
+InfrastructureAsset,cg_cultivation,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_cultivation
+HydroSystem,cg_cultivation,typed extension,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_cultivation
+Reservoir,cg_cultivation,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_cultivation
+DosingEvent,cg_cultivation,specialized PostgreSQL,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_cultivation
+MaintenanceEvent,cg_cultivation,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_cultivation
+EquipmentLoan,cg_cultivation,specialized PostgreSQL,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_cultivation
+Device,cg_devices,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_devices
+Observation,cg_evidence,specialized PostgreSQL,,domain fields proposed,C1 proposed; owner-only writes,cg_evidence
+Calibration,cg_devices,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_devices
+DeviceConnection,cg_devices,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_devices
+DeviceCommand,cg_devices,specialized PostgreSQL,,domain fields proposed,C1 proposed; owner-only writes,cg_devices
+SafetyPolicy,cg_devices,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_devices
+DeviceAlert,cg_devices,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_devices
+SeedLot,cg_exchange,specialized PostgreSQL,,domain fields proposed,C1 proposed; owner-only writes,cg_exchange
+StockMovement,cg_exchange,specialized PostgreSQL,,domain fields proposed,C1 proposed; owner-only writes,cg_exchange
+SeedListing,cg_exchange,typed extension,Listing,identity/reference skeleton only,C1 proposed; base owner persists shared identity; domain steward validates extension,cg_platform
+SeedRequest,cg_exchange,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_exchange
+Reservation,cg_exchange,specialized PostgreSQL,,domain fields proposed,C1 proposed; owner-only writes,cg_exchange
+SeedTransfer,cg_exchange,typed extension,Transfer,identity/reference skeleton only,C1 proposed; base owner persists shared identity; domain steward validates extension,cg_platform
+ViabilityTest,cg_exchange,typed extension,Observation,identity/reference skeleton only,C1 proposed; base owner persists shared identity; domain steward validates extension,cg_evidence
+StorageEvent,cg_exchange,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_exchange
+RegenerationPlan,cg_exchange,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_exchange
+BreedingCross,cg_exchange,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_exchange
+Recall,cg_exchange,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_exchange
+ConservationPriority,cg_exchange,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_exchange
+Label,cg_exchange,derived projection,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_exchange
+HealthAgent,cg_production,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_production
+Symptom,cg_production,Drupal core,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_production
+HealthIncident,cg_production,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_production
+DiagnosticAssessment,cg_production,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_production
+ControlGuidance,cg_production,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_production
+TreatmentEvent,cg_production,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_production
+RiskForecast,cg_production,typed extension,Forecast,identity/reference skeleton only,C1 proposed; base owner persists shared identity; domain steward validates extension,cg_evidence
+HarvestLot,cg_production,specialized PostgreSQL,,domain fields proposed,C1 proposed; owner-only writes,cg_production
+ProductionTarget,cg_production,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_production
+ProductionPlan,cg_production,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_production
+StorageCapacity,cg_production,typed extension,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_production
+CostEvent,cg_production,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_production
+MetricObservation,cg_production,typed extension,Observation,identity/reference skeleton only,C1 proposed; base owner persists shared identity; domain steward validates extension,cg_evidence
+Recipe,cg_production,typed extension,Formulation,identity/reference skeleton only,C1 proposed; base owner persists shared identity; domain steward validates extension,cg_platform
+Ingredient,cg_production,typed extension,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_production
+FoodProfile,cg_production,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_production
+TastingReview,cg_production,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_production
+NutrientAssertion,cg_production,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_production
+MealPlan,cg_production,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_production
+PantryLot,cg_production,specialized PostgreSQL,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_production
+PreservationBatch,cg_production,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_production
+SafetyGuidance,cg_production,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_production
+Discussion,cg_community,Drupal core,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_community
+Post,cg_community,Drupal core,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_community
+Conversation,cg_community,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_community
+Message,cg_community,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_community
+Follow,cg_community,contributed candidate,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_community
+Event,cg_community,Drupal core,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_community
+Registration,cg_community,specialized PostgreSQL,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_community
+Mentorship,cg_community,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_community
+ModerationCase,cg_community,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_community
+VolunteerAssignment,cg_community,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_community
+PlotAllocation,cg_community,specialized PostgreSQL,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_community
+DirectoryEntry,cg_community,Drupal core,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_community
+Listing,cg_platform,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_platform
+Order,cg_community,contributed candidate,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_community
+OrderDispute,cg_community,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_community
+Vendor,cg_community,typed extension,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_community
+MediaAsset,cg_publishing,Drupal core,,domain fields proposed,C1 proposed; owner-only writes,cg_publishing
+MediaFile,cg_publishing,Drupal core,,domain fields proposed,C1 proposed; owner-only writes,cg_publishing
+Collection,cg_publishing,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_publishing
+CollectionItem,cg_publishing,specialized PostgreSQL,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_publishing
+MediaReference,cg_publishing,specialized PostgreSQL,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_publishing
+MediaAnnotation,cg_publishing,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_publishing
+MediaTranscript,cg_publishing,derived projection,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_publishing
+MediaDerivative,cg_publishing,derived projection,,domain fields proposed,C1 proposed; owner-only writes,cg_publishing
+ExternalMedia,cg_publishing,typed extension,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_publishing
+Channel,cg_publishing,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_publishing
+Publication,cg_publishing,Drupal core,,domain fields proposed,C1 proposed; owner-only writes,cg_publishing
+Series,cg_publishing,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_publishing
+Episode,cg_publishing,typed extension,Publication,identity/reference skeleton only,C1 proposed; owner-only writes,cg_publishing
+Contributor,cg_publishing,specialized PostgreSQL,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_publishing
+Broadcast,cg_publishing,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_publishing
+EditorialDecision,cg_publishing,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_publishing
+DataSnapshot,cg_publishing,derived projection,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_publishing
+PublicationEmbed,cg_publishing,specialized PostgreSQL,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_publishing
+Syndication,cg_publishing,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_publishing
+Sponsorship,cg_publishing,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_publishing
+Course,cg_education,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_education
+Lesson,cg_education,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_education
+Assessment,cg_education,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_education
+Enrollment,cg_education,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_education
+AssessmentAttempt,cg_education,specialized PostgreSQL,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_education
+Credential,cg_education,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_education
+Cohort,cg_education,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_education
+ResearchProject,cg_education,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_education
+Experiment,cg_education,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_education
+Treatment,cg_education,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_education
+ExperimentalPlot,cg_education,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_education
+Protocol,cg_education,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_education
+ResearchObservation,cg_education,typed extension,Observation,identity/reference skeleton only,C1 proposed; base owner persists shared identity; domain steward validates extension,cg_evidence
+ResearchDataset,cg_education,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_education
+Partnership,cg_education,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_education
+ExportRequest,cg_portability,typed extension,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_portability
+ExportArtifact,cg_portability,custom Drupal content entity,,domain fields proposed,C1 proposed; owner-only writes,cg_portability
+BackupPolicy,cg_portability,Drupal configuration,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_portability
+StorageConnection,cg_portability,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_portability
+BackupArchive,cg_portability,custom Drupal content entity,,domain fields proposed,C1 proposed; owner-only writes,cg_portability
+ArchiveManifest,cg_portability,versioned artifact,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_portability
+RestoreRun,cg_portability,typed extension,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_portability
+RestoreConflict,cg_portability,specialized PostgreSQL,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_portability
+RetentionHold,cg_portability,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_portability
+ExchangeContract,cg_portability,versioned artifact,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_portability
+IntegrationConnection,cg_portability,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_portability
+SyncJob,cg_portability,typed extension,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_portability
+SyncConflict,cg_portability,specialized PostgreSQL,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_portability
+Webhook,cg_portability,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_portability
+ClientRegistration,cg_portability,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_portability
+AssistantSession,cg_portability,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_portability
+Notebook,cg_portability,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_portability
+Note,cg_portability,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_portability
+SupportCase,cg_operations,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_operations
+SystemIncident,cg_operations,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_operations
+NotificationPreference,cg_operations,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_operations
+Subscription,cg_operations,contributed candidate,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_operations
+Invoice,cg_operations,contributed candidate,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_operations
+Payment,cg_operations,contributed candidate,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_operations
+Entitlement,cg_operations,derived projection,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_operations
+PartnerAccess,cg_operations,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_operations
+FixtureSet,cg_platform,versioned artifact,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_platform
+SimulationScenario,cg_platform,versioned artifact,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_platform
+SimulationRun,cg_platform,versioned artifact,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_platform
+TestCase,cg_platform,versioned artifact,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_platform
+TestRun,cg_platform,versioned artifact,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_platform
+Environment,cg_platform,versioned artifact,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_platform
+Release,cg_platform,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_platform
+ReleaseManifest,cg_platform,versioned artifact,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_platform
+OperationalGuide,cg_platform,versioned artifact,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_platform
+Formulation,cg_platform,custom Drupal content entity,,domain fields proposed,C1 proposed; owner-only writes,cg_platform
+Transfer,cg_platform,specialized PostgreSQL,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_platform
+OrganizationAffiliation,cg_identity,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_identity
+Jurisdiction,cg_rights,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_rights
+RegulatoryRule,cg_rights,custom Drupal content entity,,domain fields proposed,C1 proposed; owner-only writes,cg_rights
+RegulatoryDecision,cg_rights,specialized PostgreSQL,,domain fields proposed,C1 proposed; owner-only writes,cg_rights
+RetentionPolicy,cg_portability,Drupal configuration,,domain fields proposed,C1 proposed; owner-only writes,cg_portability
+SpatialRepresentation,cg_spatial,specialized PostgreSQL,,domain fields proposed,C1 proposed; owner-only writes,cg_spatial
+IndividualPlant,cg_cultivation,custom Drupal content entity,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_cultivation
+FormulationComponent,cg_platform,custom Drupal content entity,,domain fields proposed,C1 proposed; owner-only writes,cg_platform
+ResourceRole,cg_identity,specialized PostgreSQL,,identity/reference skeleton only,C1 proposed; owner-only writes,cg_identity
+MaterialUsage,cg_cultivation,specialized PostgreSQL,,domain fields proposed,C1 proposed; owner-only writes,cg_cultivation
+TelemetryReading,cg_devices,specialized PostgreSQL,,domain fields proposed,C1 proposed; owner-only writes,cg_devices

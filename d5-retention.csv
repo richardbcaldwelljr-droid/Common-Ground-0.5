@@ -1,0 +1,10 @@
+category,default,enforcement
+Raw telemetry,12 months,versioned policy; legal hold overrides routine purge; audit deletion; replay ledger after restore
+Security logs,12 months,versioned policy; legal hold overrides routine purge; audit deletion; replay ledger after restore
+Administrative audit,24 months,versioned policy; legal hold overrides routine purge; audit deletion; replay ledger after restore
+Failed staging,90 days,versioned policy; legal hold overrides routine purge; audit deletion; replay ledger after restore
+Routine backups,90 days,versioned policy; legal hold overrides routine purge; audit deletion; replay ledger after restore
+Temporary exports,7 days,versioned policy; legal hold overrides routine purge; audit deletion; replay ledger after restore
+Account recovery,30 days where permitted,versioned policy; legal hold overrides routine purge; audit deletion; replay ledger after restore
+Financial records,statutory,versioned policy; legal hold overrides routine purge; audit deletion; replay ledger after restore
+Knowledge and lineage,indefinite subject to privacy,versioned policy; legal hold overrides routine purge; audit deletion; replay ledger after restore

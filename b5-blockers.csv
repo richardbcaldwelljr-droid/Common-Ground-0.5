@@ -1,0 +1,19 @@
+id,issue,acceptance,status
+B5-01,Drupal dependency resolution,"Install supported PHP extensions, Composer, Drupal and candidate modules; run security audit",OPEN
+B5-02,SQL runtime,Execute consolidated prototype in isolated PostgreSQL/PostGIS; inspect actual catalog,OPEN
+B5-03,Inventory identity,Enforce matching lot type and UUID and position unit; decide single versus multiple custody positions,OPEN
+B5-04,Inventory conservation,"Lock positions; reconcile ledger, reservations and quarantine atomically; test simultaneous requests",OPEN
+B5-05,Typed references,Bind all 381 roles to exact fields and enforce target existence and deletion races,OPEN
+B5-06,Revision identity,Resolve mixed revision UUID and text keys to typed exact revision locators,OPEN
+B5-07,Drupal fields,"Finalize requiredness, precision, defaults, schemas and lifecycle per resource",OPEN
+B5-08,Supporting structures,Implement nine dependent structures; independent recovery ledgers outside restored data,OPEN
+B5-09,Telemetry dedupe,Scope sequence by producer and epoch; test restart and replay,OPEN
+B5-10,Safety,"Enforce command expiry, local interlocks and unknown effect handling",OPEN
+B5-11,Financial integrity,Verify Commerce decimal representation and exact currency conversion; payment allocation and webhook dedupe,OPEN
+B5-12,Spatial privacy,"Approve precision and audience thresholds; test inference, containment and antimeridian",OPEN
+B5-13,Outbox,"Add producer, correlation, delivery leases, consumer dedupe and dead-letter policy",OPEN
+B5-14,Retention,"Test holds, purge, independent ledger replay and revoked access",OPEN
+B5-15,Migration,Test upgrade from representative prior snapshot and recovery; no production migration from prototype,OPEN
+B5-16,Capacity,Enforce event capacity and active registration lifecycle under lock,OPEN
+B5-17,Evidence,"Enforce observation correction DAG, forecast provenance and typed values",OPEN
+B5-18,Semantic coverage,"Verify all feature mappings, TAR contracts and acceptance cases individually",OPEN

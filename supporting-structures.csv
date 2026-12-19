@@ -1,0 +1,10 @@
+structure,parent,attributes,invariant,storage,status
+DeviceChannel,Device,"stable channel key; direction, unit, capability, calibration reference",unique device/channel key; commands require actuator channel,dependent structure; physical mapping in Revision B,adopted candidate
+OrderLine,Order,"line UUID; listing revision, quantity, unit price, currency",positive quantity; immutable accepted terms,dependent structure; physical mapping in Revision B,adopted candidate
+InvoiceLine,Invoice,"line UUID; amount, tax, currency, charge or credit type",issued lines immutable; totals reconcile,dependent structure; physical mapping in Revision B,adopted candidate
+PaymentAllocation,Payment,"allocation UUID; invoice, amount, currency",sum allocations cannot exceed settled amount; reversals explicit,dependent structure; physical mapping in Revision B,adopted candidate
+WebhookDelivery,Webhook,"event ID, attempt number, outcome, next retry",unique subscription/event/attempt; no secret payload logging,dependent structure; physical mapping in Revision B,adopted candidate
+EventShift,Event,"shift UUID; start, end, capacity",end after start; atomic capacity,dependent structure; physical mapping in Revision B,adopted candidate
+DeletionLedgerEntry,ResourceIdentity,"subject UUID, effective time, scope, minimal evidence",survives restore; no deleted payload retained,dependent structure; physical mapping in Revision B,adopted candidate
+RevocationLedgerEntry,ResourceIdentity,"grant UUID, effective time, reason",monotonic revocation; replay idempotent,dependent structure; physical mapping in Revision B,adopted candidate
+DeploymentRecord,Release,"deployment UUID, environment, artifact digest, outcome",exact artifact; approval and rollback evidence,dependent structure; physical mapping in Revision B,adopted candidate

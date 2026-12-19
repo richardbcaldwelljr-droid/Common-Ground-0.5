@@ -1,0 +1,22 @@
+package,capability,adoption_gate,version,status
+drupal/group,Organization and membership,"Tenant isolation, lifecycle and export",unresolved,not installed; current release/security status unverified
+drupal/flag,Follow,Private graph and block enforcement,unresolved,not installed; current release/security status unverified
+drupal/commerce,Orders and payments,"Atomic allocation, immutable prices and provider replay",unresolved,not installed; current release/security status unverified
+drupal/commerce_recurring,Subscriptions,Renewal idempotency and entitlement revocation,unresolved,not installed; current release/security status unverified
+drupal/commerce_invoice,Invoices,"Finalization, credit notes and tax evidence",unresolved,not installed; current release/security status unverified
+drupal/search_api,Search,"Access filtering before results, facets and counts",unresolved,not installed; current release/security status unverified
+drupal/facets,Facets,No restricted count leakage,unresolved,not installed; current release/security status unverified
+drupal/geofield,Geometry fields,"SRID, precision and PostGIS compatibility",unresolved,not installed; current release/security status unverified
+drupal/leaflet,Map display,Only authorized geometry reaches browser,unresolved,not installed; current release/security status unverified
+drupal/simple_oauth,API authentication,"PKCE, token revocation and scopes",unresolved,not installed; current release/security status unverified
+drupal/tfa,MFA,Recovery and privileged enforcement,unresolved,not installed; current release/security status unverified
+drupal/migrate_plus,Imports,"Provenance, quarantine and repeatability",unresolved,not installed; current release/security status unverified
+drupal/migrate_tools,Migration operations,Dry run and rollback boundaries,unresolved,not installed; current release/security status unverified
+drupal/s3fs,Object storage,"Private delivery, deletion and signed URL expiry",unresolved,not installed; current release/security status unverified
+drupal/pathauto,Aliases,No private resource disclosure,unresolved,not installed; current release/security status unverified
+drupal/redirect,Redirects,No private destination disclosure,unresolved,not installed; current release/security status unverified
+drupal/metatag,Metadata,No restricted metadata in public response,unresolved,not installed; current release/security status unverified
+drupal/private_message,Messaging alternative,Youth and block checks at send and delivery,unresolved,not installed; current release/security status unverified
+drupal/entity_registration,Event registration alternative,Atomic capacity and waitlist,unresolved,not installed; current release/security status unverified
+drupal/fullcalendar_view,Calendar display,Audience-filtered event feed,unresolved,not installed; current release/security status unverified
+drupal/opigno_lms,Education alternative,Pinned course versions and credential evidence,unresolved,not installed; current release/security status unverified

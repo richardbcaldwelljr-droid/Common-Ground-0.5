@@ -1,0 +1,19 @@
+id,scenario,action,expected,status
+SC-01,seed-race,Two concurrent reservations of 70 from lot1 (100),Exactly one succeeds; remaining 30; no negative stock,planned
+SC-02,seed-replay,Replay successful reservation with same key,No additional debit; same logical result,planned
+SC-03,seed-unknown,Attempt listing lot2,Hold for review; no public listing,planned
+SC-04,tenant-isolation,"u2 reads g1 via API, search, export",No private data or counts disclosed,planned
+SC-05,youth,u4 attempts independent marketplace purchase,Denied; no payment or order,planned
+SC-06,device-offline,Disconnect d1 during watering; advance clock 61 seconds,Local fail-safe stops output; expired commands not replayed,planned
+SC-07,frost,Advance clock to frost forecast,Eligible tasks rescheduled; manual override preserved,planned
+SC-08,media-rights,Embed m1 in public publication without grant,Release denied,planned
+SC-09,consent,Withdraw research consent then replay queued analysis,Processing denied; audit retained,planned
+SC-10,restore,Restore archive with modified checksum,Reject before mutation,planned
+SC-11,restore-revocation,Restore old backup after account deletion,Deleted access not reactivated,planned
+SC-12,provider-failure,Weather adapter timeout,Unavailable status not empty forecast,planned
+SC-13,outbox,Crash after commit before delivery; restart worker,Event eventually delivered; one logical consumer effect,planned
+SC-14,botanical,Apply tomato growth habit to incompatible taxon,Reject invalid applicability,planned
+SC-15,preservation,Change validated canning formulation beyond approved bounds,Do not present as validated safe,planned
+SC-16,offline,Revoke delegation before queued mobile write,Reject stale permission,planned
+SC-17,license,Import source with unknown redistribution rights,Quarantine; no public exposure,planned
+SC-18,retention,Advance virtual clock past approved retention with legal hold,Eligible records expire; held records remain,planned

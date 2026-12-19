@@ -1,0 +1,34 @@
+table,declaration
+cg_external_identity,"UNIQUE(provider,namespace,external_key)"
+cg_equipment_loan,"EXCLUDE USING gist (asset_uuid WITH =, tstzrange(valid_from,valid_until,'[)') WITH &&) WHERE (state IN ('approved','active','handed_over'))"
+cg_stock_movement,CHECK (source_position IS NOT NULL OR destination_position IS NOT NULL)
+cg_stock_movement,CHECK (source_position IS DISTINCT FROM destination_position)
+cg_stock_movement,"CHECK ((source_position IS NOT NULL AND destination_position IS NOT NULL AND external_boundary IS NULL) OR (num_nonnulls(source_position,destination_position)=1 AND external_boundary IS NOT NULL))"
+cg_plot_allocation,"EXCLUDE USING gist (plot_uuid WITH =, tstzrange(valid_from,valid_until,'[)') WITH &&) WHERE (state IN ('approved','active','handed_over'))"
+cg_resource_role,"CHECK (num_nonnulls(account_uuid,organization_uuid)=1)"
+cg_resource_role,CHECK (valid_until IS NULL OR valid_until > valid_from)
+cg_inventory_position,CHECK (reserved + quarantined_unreserved <= on_hand)
+cg_inventory_position,"UNIQUE(lot_type,lot_uuid)"
+cg_command_receipt,"PRIMARY KEY(principal_uuid,command_kind,request_key)"
+cg_harvest_lot,ADD FOREIGN KEY(position_uuid) REFERENCES cg_design.cg_inventory_position(id)
+cg_harvest_lot,ADD UNIQUE(position_uuid)
+cg_pantry_lot,ADD FOREIGN KEY(position_uuid) REFERENCES cg_design.cg_inventory_position(id)
+cg_pantry_lot,ADD UNIQUE(position_uuid)
+cg_reservation,ADD FOREIGN KEY(lot_uuid) REFERENCES cg_design.cg_seed_lot(id)
+cg_stock_movement,ADD FOREIGN KEY(source_position) REFERENCES cg_design.cg_inventory_position(id)
+cg_stock_movement,ADD FOREIGN KEY(destination_position) REFERENCES cg_design.cg_inventory_position(id)
+cg_stock_movement,ADD FOREIGN KEY(reversal_of) REFERENCES cg_design.cg_stock_movement(id)
+cg_device_command,ADD CHECK(expires_at > issued_at)
+cg_observation,ADD FOREIGN KEY(supersedes_uuid) REFERENCES cg_design.cg_observation(id)
+cg_observation,ADD CHECK(supersedes_uuid IS DISTINCT FROM id)
+cg_dosing_event,ADD FOREIGN KEY(command_uuid) REFERENCES cg_design.cg_device_command(id) ON DELETE RESTRICT
+cg_material_usage,ADD FOREIGN KEY(movement_uuid) REFERENCES cg_design.cg_stock_movement(id) ON DELETE RESTRICT
+cg_spatial_feature,ADD CHECK (NOT ST_IsEmpty(geom) AND ST_IsValid(geom))
+cg_spatial_representation,ADD CHECK (NOT ST_IsEmpty(geom) AND ST_IsValid(geom))
+cg_batch_input,ADD FOREIGN KEY(movement_uuid) REFERENCES cg_design.cg_stock_movement(id) ON DELETE RESTRICT
+cg_import_change,ADD FOREIGN KEY(staged_uuid) REFERENCES cg_design.cg_staged_record(id) ON DELETE RESTRICT
+cg_access_grant,ADD CHECK(valid_until IS NULL OR valid_until > valid_from)
+cg_rights_grant,ADD CHECK(valid_until IS NULL OR valid_until > valid_from)
+cg_contributor,"ADD CHECK(num_nonnulls(principal_uuid,external_name)=1)"
+cg_stock_movement,ADD CHECK(reversal_of IS DISTINCT FROM id)
+cg_automation_run,ADD CHECK(finished_at IS NULL OR finished_at >= started_at)

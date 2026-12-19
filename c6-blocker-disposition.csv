@@ -1,0 +1,19 @@
+id,issue,acceptance,status,c_disposition
+B5-01,Drupal dependency resolution,"Install supported PHP extensions, Composer, Drupal and candidate modules; run security audit",OPEN; design guidance only,E: dependency installation
+B5-02,SQL runtime,Execute consolidated prototype in isolated PostgreSQL/PostGIS; inspect actual catalog,OPEN; design guidance only,E: database execution
+B5-03,Inventory identity,Enforce matching lot type and UUID and position unit; decide single versus multiple custody positions,OPEN; design guidance only,C2 inventory contract; B physical correction
+B5-04,Inventory conservation,"Lock positions; reconcile ledger, reservations and quarantine atomically; test simultaneous requests",OPEN; design guidance only,C2 atomic transaction; E concurrency
+B5-05,Typed references,Bind all 381 roles to exact fields and enforce target existence and deletion races,OPEN; design guidance only,C1 owner routing; B exact binding
+B5-06,Revision identity,Resolve mixed revision UUID and text keys to typed exact revision locators,OPEN; design guidance only,C2 registry; B revision fields
+B5-07,Drupal fields,"Finalize requiredness, precision, defaults, schemas and lifecycle per resource",OPEN; design guidance only,B field completion
+B5-08,Supporting structures,Implement nine dependent structures; independent recovery ledgers outside restored data,OPEN; design guidance only,C5 restore; B dependent structures
+B5-09,Telemetry dedupe,Scope sequence by producer and epoch; test restart and replay,OPEN; design guidance only,C3 producer epoch; B unique key
+B5-10,Safety,"Enforce command expiry, local interlocks and unknown effect handling",OPEN; design guidance only,C3 command workflow; E hardware simulation
+B5-11,Financial integrity,Verify Commerce decimal representation and exact currency conversion; payment allocation and webhook dedupe,OPEN; design guidance only,C5 billing; D provider contracts
+B5-12,Spatial privacy,"Approve precision and audience thresholds; test inference, containment and antimeridian",OPEN; design guidance only,C3 audience filtering; D policy approval
+B5-13,Outbox,"Add producer, correlation, delivery leases, consumer dedupe and dead-letter policy",OPEN; design guidance only,C2 outbox; B lease fields
+B5-14,Retention,"Test holds, purge, independent ledger replay and revoked access",OPEN; design guidance only,C5 restore; D retention; E recovery
+B5-15,Migration,Test upgrade from representative prior snapshot and recovery; no production migration from prototype,OPEN; design guidance only,E migration execution
+B5-16,Capacity,Enforce event capacity and active registration lifecycle under lock,OPEN; design guidance only,C4 capacity lock; E concurrency
+B5-17,Evidence,"Enforce observation correction DAG, forecast provenance and typed values",OPEN; design guidance only,C3 evidence; B typed constraints
+B5-18,Semantic coverage,"Verify all feature mappings, TAR contracts and acceptance cases individually",OPEN; design guidance only,C6 traceability; E semantic verification

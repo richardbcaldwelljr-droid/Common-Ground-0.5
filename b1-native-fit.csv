@@ -1,0 +1,28 @@
+resource,candidate,boundary,acceptance,status
+Configuration,Config API,Deployable settings only; user-owned settings are content; secrets external,Export/import config without secrets or user records,design candidate; runtime unverified
+ResourceIdentity,Entity UUID,Native UUID where supported; typed locator for specialized rows; no duplicate identity authority,Rebuild locator and resolve same UUID,design candidate; runtime unverified
+Revision,Entity revision API,Only revisionable types; specialized evidence uses immutable domain revisions,Approve exact revision then edit draft without changing approval,design candidate; runtime unverified
+Unit,Config entity candidate,Stable unit codes and immutable conversion versions referenced by evidence,Change conversion without changing historical measurement,design candidate; runtime unverified
+Translation,Content Translation,Translation pins source revision; native translation alone does not enforce this,Source edit flags translation stale,design candidate; runtime unverified
+FeatureFlag,Config API,Deployment flags only; per-user entitlements separate,Disable flag without granting access,design candidate; runtime unverified
+Account,User,Guardian and delegation checks outside role permissions,Suspended user denied session and API access,design candidate; runtime unverified
+Profile,User fields,Field-level audience; private fields excluded from search and JSON API,Anonymous request cannot retrieve private profile field,design candidate; runtime unverified
+Organization,Group,"Group identity only if UUID, revision and ownership requirements fit; no duplicate org table",Cross-group read denied and export retains identity,design candidate; runtime unverified
+Membership,Group relationship,Membership lifecycle and role history require explicit extension; group role not global grant,Revocation blocks queued action,design candidate; runtime unverified
+PlantPart,Taxonomy,Controlled vocabulary with stable identifiers and provenance,Rename term without breaking references,design candidate; runtime unverified
+GardenJournal,Node bundle,Private by default; revision and field access enforced,Unshared journal excluded from search,design candidate; runtime unverified
+Symptom,Taxonomy,Vocabulary only; diagnostic evidence separate,Term edit does not alter pinned assessment,design candidate; runtime unverified
+Discussion,Node bundle,Audience and moderation policy per discussion,Blocked user cannot post,design candidate; runtime unverified
+Post,Comment,"Check threaded replies, revision needs and deletion semantics; use custom entity if inadequate",Removed member cannot read restricted thread,design candidate; runtime unverified
+Follow,Flag,Private follow graph; block and youth rules; no access implied,Following does not expose private garden,design candidate; runtime unverified
+Event,Node bundle,Registration capacity handled by transaction service,Concurrent last-place requests cannot both succeed,design candidate; runtime unverified
+DirectoryEntry,Node bundle,Verified listing and spatial privacy fields,Public listing omits restricted coordinates,design candidate; runtime unverified
+Order,Commerce order,Pin line prices and currency; domain fulfillment separate; no duplicate order authority,Partial fulfillment does not mark payment settled,design candidate; runtime unverified
+MediaAsset,Media,"Independent ownership, license and consent; references checked at delivery",Private asset cannot be exposed by public node,design candidate; runtime unverified
+MediaFile,File,Private storage; bytes dedupe only within allowed boundary; retention guards,Removing reference does not delete shared file,design candidate; runtime unverified
+Publication,Node bundles,Exact revision approval plus component-rights manifest,Replacing media invalidates release approval,design candidate; runtime unverified
+BackupPolicy,Config API candidate,Site defaults only; user backup policies as content; secrets external,Config import cannot overwrite user policy,design candidate; runtime unverified
+Subscription,Commerce Recurring,Provider events deduped; entitlement separate; evaluate scheduler behavior,Duplicate renewal event grants no extra term,design candidate; runtime unverified
+Invoice,Commerce Invoice,"Immutable finalized document, credits and tax evidence; fallback custom if unsupported",Finalized invoice cannot be edited,design candidate; runtime unverified
+Payment,Commerce payment,Provider settlement identity and allocation/refund ledger; no duplicate financial authority,Replay settlement does not double allocate,design candidate; runtime unverified
+RetentionPolicy,Config entity candidate,Versioned policy; holds and historical evidence stored separately,Policy change cannot bypass legal hold,design candidate; runtime unverified

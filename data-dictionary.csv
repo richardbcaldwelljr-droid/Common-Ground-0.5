@@ -1,0 +1,311 @@
+resource,field,definition,storage,status
+Configuration,identity,scope + configuration name + revision,config API; no secrets,logical only; physical field mapping pending
+ResourceIdentity,identity,native resource UUID,native UUID + rebuildable locator,logical only; physical field mapping pending
+Revision,identity,resource UUID + revision number,entity revision API,logical only; physical field mapping pending
+AuditEvent,identity,event UUID,cg_audit_event,logical only; physical field mapping pending
+Unit,identity,namespace + unit code,config API; no secrets,logical only; physical field mapping pending
+Job,identity,job UUID; scoped idempotency key,cg_job,logical only; physical field mapping pending
+Translation,identity,resource + revision + field + locale,content translation API,logical only; physical field mapping pending
+Dashboard,identity,owner scope + UUID,cg_dashboard,logical only; physical field mapping pending
+InterfaceContract,identity,interface name + version,repository or restricted artifact store,logical only; physical field mapping pending
+FeatureFlag,identity,environment + flag key,config API; no secrets,logical only; physical field mapping pending
+DesignToken,identity,theme + token name + version,repository or restricted artifact store,logical only; physical field mapping pending
+TestResult,identity,run UUID + case ID + attempt,repository or restricted artifact store,logical only; physical field mapping pending
+Account,identity,native user UUID; verified login unique,user,logical only; physical field mapping pending
+Profile,identity,account UUID,user fields,logical only; physical field mapping pending
+Organization,identity,organization UUID,Group,logical only; physical field mapping pending
+Membership,identity,account + organization + effective interval,Group membership,logical only; physical field mapping pending
+AccessGrant,identity,grant UUID; principal + target + action + scope,cg_access_grant,logical only; physical field mapping pending
+IdentityConnection,identity,issuer + external subject,cg_identity_connection,logical only; physical field mapping pending
+SecurityCredential,identity,credential UUID + account,cg_security_credential,logical only; physical field mapping pending
+PrivacyPreference,identity,account + preference key,cg_privacy_preference,logical only; physical field mapping pending
+AccountRequest,identity,request UUID,cg_account_request,logical only; physical field mapping pending
+GuardianLink,identity,guardian + child + effective interval,cg_guardian_link,logical only; physical field mapping pending
+Delegation,identity,grantor + delegate + scope + interval,cg_delegation,logical only; physical field mapping pending
+License,identity,license identifier + version,cg_license,logical only; physical field mapping pending
+RightsPolicy,identity,policy UUID + version,cg_rights_policy,logical only; physical field mapping pending
+Provenance,identity,assertion/resource revision + source + evidence UUID,cg_provenance,logical only; physical field mapping pending
+RightsGrant,identity,grant UUID,cg_rights_grant,logical only; physical field mapping pending
+Agreement,identity,agreement type + version + jurisdiction,cg_agreement,logical only; physical field mapping pending
+AgreementAcceptance,identity,account + agreement version + acceptance UUID,cg_agreement_acceptance,logical only; physical field mapping pending
+Consent,id,uuid PRIMARY KEY,cg_consent,prototype; incomplete constraints and references
+Consent,subject_uuid,uuid NOT NULL,cg_consent,prototype; incomplete constraints and references
+Consent,actor_uuid,uuid NOT NULL,cg_consent,prototype; incomplete constraints and references
+Consent,purpose,text NOT NULL,cg_consent,prototype; incomplete constraints and references
+Consent,recipient_uuid,uuid,cg_consent,prototype; incomplete constraints and references
+Consent,scope,jsonb NOT NULL,cg_consent,prototype; incomplete constraints and references
+Consent,policy_version,text NOT NULL,cg_consent,prototype; incomplete constraints and references
+Consent,expires_at,timestamptz,cg_consent,prototype; incomplete constraints and references
+Consent,withdrawn_at,timestamptz,cg_consent,prototype; incomplete constraints and references
+RightsCase,identity,case UUID,cg_rights_case,logical only; physical field mapping pending
+Attribution,identity,resource revision + contributor/source + role,cg_attribution,logical only; physical field mapping pending
+Source,identity,source UUID; provider namespace unique,cg_source,logical only; physical field mapping pending
+ImportRun,identity,run UUID; source + scoped idempotency key,cg_import_run,logical only; physical field mapping pending
+StagedRecord,identity,run + external record key + payload hash,cg_staged_record,logical only; physical field mapping pending
+ExternalIdentity,id,uuid PRIMARY KEY,cg_external_identity,prototype; incomplete constraints and references
+ExternalIdentity,provider,text NOT NULL,cg_external_identity,prototype; incomplete constraints and references
+ExternalIdentity,namespace,text NOT NULL,cg_external_identity,prototype; incomplete constraints and references
+ExternalIdentity,external_key,text NOT NULL,cg_external_identity,prototype; incomplete constraints and references
+ExternalIdentity,resource_uuid,uuid NOT NULL,cg_external_identity,prototype; incomplete constraints and references
+ReviewCase,identity,case UUID,cg_review_case,logical only; physical field mapping pending
+KnowledgePackage,identity,package UUID + publisher namespace,cg_knowledge_package,logical only; physical field mapping pending
+PackageRelease,identity,package + version,cg_package_release,logical only; physical field mapping pending
+ImportChange,identity,run + resource + change sequence,cg_import_change,logical only; physical field mapping pending
+Taxon,identity,authority namespace + concept identifier + version,cg_taxon,logical only; physical field mapping pending
+TaxonName,identity,nomenclatural identifier or namespace + name usage identifier,cg_taxon_name,logical only; physical field mapping pending
+Cultivar,identity,UUID; verified registry identifiers unique within registry,cg_cultivar,logical only; physical field mapping pending
+Accession,identity,issuing collection namespace + accession number,cg_accession,logical only; physical field mapping pending
+TraitDefinition,identity,namespace + trait code + definition version,cg_trait_definition,logical only; physical field mapping pending
+TraitAssertion,identity,UUID + subject + definition version + evidence revision,cg_trait_assertion,logical only; physical field mapping pending
+BiologicalRelation,identity,UUID + subject role + object role + relation type + evidence,cg_biological_relation,logical only; physical field mapping pending
+PlantPart,identity,taxon concept + controlled part code,taxonomy vocabulary,logical only; physical field mapping pending
+Location,identity,UUID; coordinates are not identity,cg_location,logical only; physical field mapping pending
+SpatialLayer,identity,provider namespace + dataset identifier + release,cg_spatial_layer,logical only; physical field mapping pending
+SpatialFeature,identity,layer release + source feature identifier,cg_spatial_feature,logical only; physical field mapping pending
+ClimateObservation,identity,shared Observation UUID; station + variable + observed interval + source revision dedupe,Observation shared identity,logical only; physical field mapping pending
+Forecast,id,uuid PRIMARY KEY,cg_forecast,prototype; incomplete constraints and references
+Forecast,provider,text NOT NULL,cg_forecast,prototype; incomplete constraints and references
+Forecast,model_version,text NOT NULL,cg_forecast,prototype; incomplete constraints and references
+Forecast,issued_at,timestamptz NOT NULL,cg_forecast,prototype; incomplete constraints and references
+Forecast,valid_from,timestamptz NOT NULL,cg_forecast,prototype; incomplete constraints and references
+Forecast,valid_until,timestamptz NOT NULL CHECK (valid_until > valid_from),cg_forecast,prototype; incomplete constraints and references
+Forecast,variable,text NOT NULL,cg_forecast,prototype; incomplete constraints and references
+Forecast,unit,text NOT NULL,cg_forecast,prototype; incomplete constraints and references
+Forecast,value_json,jsonb NOT NULL,cg_forecast,prototype; incomplete constraints and references
+SpatialAnalysis,identity,UUID + input revisions + method version + parameter hash,rebuildable projection or immutable output manifest,logical only; physical field mapping pending
+SpatialAlert,identity,UUID; dedupe rule + target + event window,cg_spatial_alert,logical only; physical field mapping pending
+Garden,identity,UUID,cg_garden,logical only; physical field mapping pending
+GrowingSpace,identity,garden + UUID,cg_growing_space,logical only; physical field mapping pending
+Planting,identity,space + cohort UUID,cg_planting,logical only; physical field mapping pending
+Layout,identity,space + revision,cg_layout,logical only; physical field mapping pending
+CropPlan,identity,garden + season + UUID,cg_crop_plan,logical only; physical field mapping pending
+PropagationEvent,identity,UUID,cg_propagation_event,logical only; physical field mapping pending
+PlantObservation,identity,base observation UUID,Observation shared identity,logical only; physical field mapping pending
+GardenJournal,identity,garden + entry UUID,node:garden_journal,logical only; physical field mapping pending
+DesignTemplate,identity,UUID + revision,cg_design_template,logical only; physical field mapping pending
+MaterialList,identity,template revision + UUID,cg_material_list,logical only; physical field mapping pending
+TaskTemplate,identity,UUID + revision,cg_task_template,logical only; physical field mapping pending
+Task,identity,UUID + generation key,cg_task,logical only; physical field mapping pending
+Calendar,identity,owner scope + UUID,cg_calendar,logical only; physical field mapping pending
+CalendarEntry,identity,calendar + occurrence UUID,cg_calendar_entry,logical only; physical field mapping pending
+Notification,identity,recipient + event + channel,cg_notification,logical only; physical field mapping pending
+AutomationRule,identity,UUID + revision,cg_automation_rule,logical only; physical field mapping pending
+AutomationRun,identity,rule revision + trigger key,cg_automation_run,logical only; physical field mapping pending
+EmergencyPlan,identity,garden + revision,cg_emergency_plan,logical only; physical field mapping pending
+SoilSample,identity,UUID + collection context,cg_soil_sample,logical only; physical field mapping pending
+LabResult,identity,observation UUID,Observation shared identity,logical only; physical field mapping pending
+SoilTreatment,identity,UUID,cg_soil_treatment,logical only; physical field mapping pending
+CompostBatch,identity,garden + batch code,cg_compost_batch,logical only; physical field mapping pending
+BatchInput,identity,batch + movement UUID,cg_batch_input,logical only; physical field mapping pending
+BatchObservation,identity,observation UUID,Observation shared identity,logical only; physical field mapping pending
+MediaFormula,identity,formulation revision UUID,Formulation shared identity,logical only; physical field mapping pending
+GrowingMediaBatch,identity,UUID,cg_growing_media_batch,logical only; physical field mapping pending
+InfrastructureAsset,identity,garden + UUID,cg_infrastructure_asset,logical only; physical field mapping pending
+HydroSystem,identity,asset UUID,InfrastructureAsset shared identity,logical only; physical field mapping pending
+Reservoir,identity,system + UUID,cg_reservoir,logical only; physical field mapping pending
+DosingEvent,identity,UUID + execution key,cg_dosing_event,logical only; physical field mapping pending
+MaintenanceEvent,identity,UUID,cg_maintenance_event,logical only; physical field mapping pending
+EquipmentLoan,id,uuid PRIMARY KEY,cg_equipment_loan,prototype; incomplete constraints and references
+EquipmentLoan,asset_uuid,uuid NOT NULL,cg_equipment_loan,prototype; incomplete constraints and references
+EquipmentLoan,borrower_uuid,uuid NOT NULL,cg_equipment_loan,prototype; incomplete constraints and references
+EquipmentLoan,valid_from,timestamptz NOT NULL,cg_equipment_loan,prototype; incomplete constraints and references
+EquipmentLoan,valid_until,timestamptz NOT NULL CHECK (valid_until > valid_from),cg_equipment_loan,prototype; incomplete constraints and references
+EquipmentLoan,state,text NOT NULL,cg_equipment_loan,prototype; incomplete constraints and references
+Device,identity,UUID + verified hardware binding,cg_device,logical only; physical field mapping pending
+Observation,id,uuid PRIMARY KEY,cg_observation,prototype; incomplete constraints and references
+Observation,subject_uuid,uuid NOT NULL,cg_observation,prototype; incomplete constraints and references
+Observation,subject_type,text NOT NULL,cg_observation,prototype; incomplete constraints and references
+Observation,observed_at,timestamptz NOT NULL,cg_observation,prototype; incomplete constraints and references
+Observation,ingested_at,timestamptz NOT NULL,cg_observation,prototype; incomplete constraints and references
+Observation,method_version,text NOT NULL,cg_observation,prototype; incomplete constraints and references
+Observation,value_json,jsonb NOT NULL,cg_observation,prototype; incomplete constraints and references
+Observation,unit,text,cg_observation,prototype; incomplete constraints and references
+Observation,quality,text NOT NULL,cg_observation,prototype; incomplete constraints and references
+Observation,supersedes_uuid,uuid,cg_observation,prototype; incomplete constraints and references
+Calibration,identity,device + channel + effective revision,cg_calibration,logical only; physical field mapping pending
+DeviceConnection,identity,device + connection UUID,cg_device_connection,logical only; physical field mapping pending
+DeviceCommand,id,uuid PRIMARY KEY,cg_device_command,prototype; incomplete constraints and references
+DeviceCommand,channel_uuid,uuid NOT NULL,cg_device_command,prototype; incomplete constraints and references
+DeviceCommand,policy_revision_uuid,uuid NOT NULL,cg_device_command,prototype; incomplete constraints and references
+DeviceCommand,actor_uuid,uuid NOT NULL,cg_device_command,prototype; incomplete constraints and references
+DeviceCommand,expires_at,timestamptz NOT NULL,cg_device_command,prototype; incomplete constraints and references
+DeviceCommand,state,text NOT NULL,cg_device_command,prototype; incomplete constraints and references
+DeviceCommand,idempotency_key,text NOT NULL,cg_device_command,prototype; incomplete constraints and references
+DeviceCommand,payload_digest,text NOT NULL,cg_device_command,prototype; incomplete constraints and references
+DeviceCommand,acknowledged_at,timestamptz,cg_device_command,prototype; incomplete constraints and references
+DeviceCommand,verified_at,timestamptz,cg_device_command,prototype; incomplete constraints and references
+SafetyPolicy,identity,device + revision,cg_safety_policy,logical only; physical field mapping pending
+DeviceAlert,identity,device + rule + episode UUID,cg_device_alert,logical only; physical field mapping pending
+SeedLot,id,uuid PRIMARY KEY,cg_seed_lot,prototype; incomplete constraints and references
+SeedLot,accession_uuid,uuid NOT NULL,cg_seed_lot,prototype; incomplete constraints and references
+SeedLot,quantity_unit,text NOT NULL,cg_seed_lot,prototype; incomplete constraints and references
+SeedLot,on_hand,"numeric(24,9) NOT NULL CHECK (on_hand >= 0)",cg_seed_lot,prototype; incomplete constraints and references
+SeedLot,quarantined,"numeric(24,9) NOT NULL CHECK (quarantined >= 0 AND quarantined <= on_hand)",cg_seed_lot,prototype; incomplete constraints and references
+StockMovement,id,uuid PRIMARY KEY,cg_stock_movement,prototype; incomplete constraints and references
+StockMovement,source_position,uuid,cg_stock_movement,prototype; incomplete constraints and references
+StockMovement,destination_position,uuid,cg_stock_movement,prototype; incomplete constraints and references
+StockMovement,external_boundary,text,cg_stock_movement,prototype; incomplete constraints and references
+StockMovement,quantity,"numeric(24,9) NOT NULL CHECK (quantity > 0)",cg_stock_movement,prototype; incomplete constraints and references
+StockMovement,unit,text NOT NULL,cg_stock_movement,prototype; incomplete constraints and references
+StockMovement,reversal_of,uuid,cg_stock_movement,prototype; incomplete constraints and references
+StockMovement,posted_at,timestamptz NOT NULL,cg_stock_movement,prototype; incomplete constraints and references
+SeedListing,identity,listing UUID,Listing shared identity,logical only; physical field mapping pending
+SeedRequest,identity,request UUID,cg_seed_request,logical only; physical field mapping pending
+Reservation,id,uuid PRIMARY KEY,cg_reservation,prototype; incomplete constraints and references
+Reservation,lot_uuid,uuid NOT NULL,cg_reservation,prototype; incomplete constraints and references
+Reservation,quantity,"numeric(24,9) NOT NULL CHECK (quantity > 0)",cg_reservation,prototype; incomplete constraints and references
+Reservation,fulfilled,"numeric(24,9) NOT NULL DEFAULT 0 CHECK (fulfilled >= 0 AND fulfilled <= quantity)",cg_reservation,prototype; incomplete constraints and references
+Reservation,expires_at,timestamptz NOT NULL,cg_reservation,prototype; incomplete constraints and references
+Reservation,state,text NOT NULL,cg_reservation,prototype; incomplete constraints and references
+SeedTransfer,identity,Transfer UUID,Transfer shared identity,logical only; physical field mapping pending
+ViabilityTest,identity,Observation UUID,Observation shared identity,logical only; physical field mapping pending
+StorageEvent,identity,event UUID,cg_storage_event,logical only; physical field mapping pending
+RegenerationPlan,identity,plan UUID + revision,cg_regeneration_plan,logical only; physical field mapping pending
+BreedingCross,identity,cross UUID,cg_breeding_cross,logical only; physical field mapping pending
+Recall,identity,recall UUID,cg_recall,logical only; physical field mapping pending
+ConservationPriority,identity,accession + assessment revision,cg_conservation_priority,logical only; physical field mapping pending
+Label,identity,label UUID,rebuildable projection or immutable output manifest,logical only; physical field mapping pending
+HealthAgent,identity,agent UUID + classification version,cg_health_agent,logical only; physical field mapping pending
+Symptom,identity,namespace + code + version,taxonomy vocabulary,logical only; physical field mapping pending
+HealthIncident,identity,incident UUID,cg_health_incident,logical only; physical field mapping pending
+DiagnosticAssessment,identity,assessment UUID + revision,cg_diagnostic_assessment,logical only; physical field mapping pending
+ControlGuidance,identity,guidance UUID + revision,cg_control_guidance,logical only; physical field mapping pending
+TreatmentEvent,identity,event UUID,cg_treatment_event,logical only; physical field mapping pending
+RiskForecast,identity,Forecast UUID,Forecast shared identity,logical only; physical field mapping pending
+HarvestLot,identity,producer namespace + lot code,cg_harvest_lot,logical only; physical field mapping pending
+ProductionTarget,identity,target UUID + revision,cg_production_target,logical only; physical field mapping pending
+ProductionPlan,identity,plan UUID + revision,cg_production_plan,logical only; physical field mapping pending
+StorageCapacity,identity,asset + capacity dimension + revision,InfrastructureAsset shared identity,logical only; physical field mapping pending
+CostEvent,identity,event UUID,cg_cost_event,logical only; physical field mapping pending
+MetricObservation,identity,Observation UUID,Observation shared identity,logical only; physical field mapping pending
+Recipe,identity,Formulation UUID,Formulation shared identity,logical only; physical field mapping pending
+Ingredient,identity,formulation revision + component UUID,FormulationComponent shared identity,logical only; physical field mapping pending
+FoodProfile,identity,profile UUID + revision,cg_food_profile,logical only; physical field mapping pending
+TastingReview,identity,review UUID,cg_tasting_review,logical only; physical field mapping pending
+NutrientAssertion,identity,assertion UUID,cg_nutrient_assertion,logical only; physical field mapping pending
+MealPlan,identity,plan UUID + revision,cg_meal_plan,logical only; physical field mapping pending
+PantryLot,identity,household namespace + lot code,cg_pantry_lot,logical only; physical field mapping pending
+PreservationBatch,identity,batch UUID,cg_preservation_batch,logical only; physical field mapping pending
+SafetyGuidance,identity,guidance UUID + revision,cg_safety_guidance,logical only; physical field mapping pending
+Discussion,identity,scope + UUID,node:discussion,logical only; physical field mapping pending
+Post,identity,UUID + revision,comment,logical only; physical field mapping pending
+Conversation,identity,UUID,cg_conversation,logical only; physical field mapping pending
+Message,identity,conversation + UUID,cg_message,logical only; physical field mapping pending
+Follow,identity,follower + target,Flag,logical only; physical field mapping pending
+Event,identity,UUID + revision,node:event,logical only; physical field mapping pending
+Registration,identity,event + participant + UUID,cg_registration,logical only; physical field mapping pending
+Mentorship,identity,UUID,cg_mentorship,logical only; physical field mapping pending
+ModerationCase,identity,UUID,cg_moderation_case,logical only; physical field mapping pending
+VolunteerAssignment,identity,event + shift + participant,cg_volunteer_assignment,logical only; physical field mapping pending
+PlotAllocation,id,uuid PRIMARY KEY,cg_plot_allocation,prototype; incomplete constraints and references
+PlotAllocation,plot_uuid,uuid NOT NULL,cg_plot_allocation,prototype; incomplete constraints and references
+PlotAllocation,principal_uuid,uuid NOT NULL,cg_plot_allocation,prototype; incomplete constraints and references
+PlotAllocation,valid_from,timestamptz NOT NULL,cg_plot_allocation,prototype; incomplete constraints and references
+PlotAllocation,valid_until,timestamptz NOT NULL CHECK (valid_until > valid_from),cg_plot_allocation,prototype; incomplete constraints and references
+PlotAllocation,state,text NOT NULL,cg_plot_allocation,prototype; incomplete constraints and references
+DirectoryEntry,identity,UUID + revision,node:directory,logical only; physical field mapping pending
+Listing,identity,UUID + revision,cg_listing,logical only; physical field mapping pending
+Order,identity,UUID + idempotency scope,Commerce order,logical only; physical field mapping pending
+OrderDispute,identity,UUID,cg_order_dispute,logical only; physical field mapping pending
+Vendor,identity,organization + vendor UUID,Organization shared identity,logical only; physical field mapping pending
+MediaAsset,identity,native media UUID,media,logical only; physical field mapping pending
+MediaFile,identity,file UUID,file + private object storage,logical only; physical field mapping pending
+Collection,identity,owner + UUID,cg_collection,logical only; physical field mapping pending
+CollectionItem,identity,collection + asset,cg_collection_item,logical only; physical field mapping pending
+MediaReference,identity,target revision + slot + asset,cg_media_reference,logical only; physical field mapping pending
+MediaAnnotation,identity,asset revision + UUID,cg_media_annotation,logical only; physical field mapping pending
+MediaTranscript,identity,asset revision + locale + revision,rebuildable projection or immutable output manifest,logical only; physical field mapping pending
+MediaDerivative,identity,asset revision + rendition profile + input hash,rebuildable projection or immutable output manifest,logical only; physical field mapping pending
+ExternalMedia,identity,asset + provider + external ID,MediaAsset shared identity,logical only; physical field mapping pending
+Channel,identity,UUID,cg_channel,logical only; physical field mapping pending
+Publication,identity,native UUID + revision,node:publication,logical only; physical field mapping pending
+Series,identity,channel + UUID,cg_series,logical only; physical field mapping pending
+Episode,identity,publication UUID,Publication shared identity,logical only; physical field mapping pending
+Contributor,identity,publication revision + principal + role,cg_contributor,logical only; physical field mapping pending
+Broadcast,identity,publication + session UUID,cg_broadcast,logical only; physical field mapping pending
+EditorialDecision,identity,publication revision + UUID,cg_editorial_decision,logical only; physical field mapping pending
+DataSnapshot,identity,UUID + source revision + digest,rebuildable projection or immutable output manifest,logical only; physical field mapping pending
+PublicationEmbed,identity,publication revision + slot,cg_publication_embed,logical only; physical field mapping pending
+Syndication,identity,channel + destination + UUID,cg_syndication,logical only; physical field mapping pending
+Sponsorship,identity,publication + agreement UUID,cg_sponsorship,logical only; physical field mapping pending
+Course,identity,UUID + revision,cg_course,logical only; physical field mapping pending
+Lesson,identity,course + lesson UUID + revision,cg_lesson,logical only; physical field mapping pending
+Assessment,identity,UUID + rubric revision,cg_assessment,logical only; physical field mapping pending
+Enrollment,identity,account + course offering + UUID,cg_enrollment,logical only; physical field mapping pending
+AssessmentAttempt,identity,enrollment + assessment revision + attempt number,cg_assessment_attempt,logical only; physical field mapping pending
+Credential,identity,issuer + credential identifier,cg_credential,logical only; physical field mapping pending
+Cohort,identity,UUID + offering interval,cg_cohort,logical only; physical field mapping pending
+ResearchProject,identity,UUID + protocol scope,cg_research_project,logical only; physical field mapping pending
+Experiment,identity,project + experiment UUID,cg_experiment,logical only; physical field mapping pending
+Treatment,identity,experiment + treatment code + revision,cg_treatment,logical only; physical field mapping pending
+ExperimentalPlot,identity,experiment + plot UUID,cg_experimental_plot,logical only; physical field mapping pending
+Protocol,identity,project + protocol UUID + version,cg_protocol,logical only; physical field mapping pending
+ResearchObservation,identity,shared observation UUID,Observation shared identity,logical only; physical field mapping pending
+ResearchDataset,identity,UUID + release version + digest,cg_research_dataset,logical only; physical field mapping pending
+Partnership,identity,UUID + agreement version,cg_partnership,logical only; physical field mapping pending
+ExportRequest,identity,UUID + requester scoped idempotency key,Job shared identity,logical only; physical field mapping pending
+ExportArtifact,identity,request + format + digest,cg_export_artifact,logical only; physical field mapping pending
+BackupPolicy,identity,scope + policy UUID + revision,config API; no secrets,logical only; physical field mapping pending
+StorageConnection,identity,UUID + provider account binding,cg_storage_connection,logical only; physical field mapping pending
+BackupArchive,identity,UUID + chain identity + digest,cg_backup_archive,logical only; physical field mapping pending
+ArchiveManifest,identity,archive UUID + manifest version + digest,repository or restricted artifact store,logical only; physical field mapping pending
+RestoreRun,identity,UUID + scoped idempotency key,Job shared identity,logical only; physical field mapping pending
+RestoreConflict,identity,restore run + resource + conflict UUID,cg_restore_conflict,logical only; physical field mapping pending
+RetentionHold,identity,UUID + scope + authority,cg_retention_hold,logical only; physical field mapping pending
+ExchangeContract,identity,namespace + contract version,repository or restricted artifact store,logical only; physical field mapping pending
+IntegrationConnection,identity,UUID + provider binding + scope,cg_integration_connection,logical only; physical field mapping pending
+SyncJob,identity,connection + direction + batch key,Job shared identity,logical only; physical field mapping pending
+SyncConflict,identity,sync job + resource + conflict UUID,cg_sync_conflict,logical only; physical field mapping pending
+Webhook,identity,connection + subscription UUID,cg_webhook,logical only; physical field mapping pending
+ClientRegistration,identity,client instance UUID + account binding,cg_client_registration,logical only; physical field mapping pending
+AssistantSession,identity,UUID + account scope,cg_assistant_session,logical only; physical field mapping pending
+Notebook,identity,owner scope + UUID,cg_notebook,logical only; physical field mapping pending
+Note,identity,notebook + note UUID + revision,cg_note,logical only; physical field mapping pending
+SupportCase,identity,case UUID,cg_support_case,logical only; physical field mapping pending
+SystemIncident,identity,incident UUID,cg_system_incident,logical only; physical field mapping pending
+NotificationPreference,identity,account + channel + purpose,cg_notification_preference,logical only; physical field mapping pending
+Subscription,identity,provider namespace + subscription ID or local UUID,Commerce Recurring,logical only; physical field mapping pending
+Invoice,identity,issuer + invoice number,Commerce Invoice candidate,logical only; physical field mapping pending
+Payment,identity,provider account + transaction ID,Commerce payment,logical only; physical field mapping pending
+Entitlement,identity,principal + capability + grant UUID,rebuildable projection or immutable output manifest,logical only; physical field mapping pending
+PartnerAccess,identity,grant UUID,cg_partner_access,logical only; physical field mapping pending
+FixtureSet,identity,namespace + version + digest,repository or restricted artifact store,logical only; physical field mapping pending
+SimulationScenario,identity,scenario ID + version,repository or restricted artifact store,logical only; physical field mapping pending
+SimulationRun,identity,run UUID,repository or restricted artifact store,logical only; physical field mapping pending
+TestCase,identity,stable case ID + version,repository or restricted artifact store,logical only; physical field mapping pending
+TestRun,identity,run UUID,repository or restricted artifact store,logical only; physical field mapping pending
+Environment,identity,environment UUID,repository or restricted artifact store,logical only; physical field mapping pending
+Release,identity,project + version + artifact digest,cg_release,logical only; physical field mapping pending
+ReleaseManifest,identity,release + manifest digest,repository or restricted artifact store,logical only; physical field mapping pending
+OperationalGuide,identity,guide ID + revision,repository or restricted artifact store,logical only; physical field mapping pending
+Formulation,identity,UUID + revision,cg_formulation,logical only; physical field mapping pending
+Transfer,identity,UUID + scoped idempotency key,cg_transfer,logical only; physical field mapping pending
+OrganizationAffiliation,identity,source organization + target organization + type + interval,cg_organization_affiliation,logical only; physical field mapping pending
+Jurisdiction,identity,authority namespace + jurisdiction code + boundary version,cg_jurisdiction,logical only; physical field mapping pending
+RegulatoryRule,identity,authority + rule identifier + version,cg_regulatory_rule,logical only; physical field mapping pending
+RegulatoryDecision,identity,decision UUID,cg_regulatory_decision,logical only; physical field mapping pending
+RetentionPolicy,identity,scope + category + version,config API; no secrets,logical only; physical field mapping pending
+SpatialRepresentation,id,uuid PRIMARY KEY,cg_spatial_representation,prototype; incomplete constraints and references
+SpatialRepresentation,source_uuid,uuid NOT NULL,cg_spatial_representation,prototype; incomplete constraints and references
+SpatialRepresentation,source_revision_uuid,uuid NOT NULL,cg_spatial_representation,prototype; incomplete constraints and references
+SpatialRepresentation,audience,text NOT NULL,cg_spatial_representation,prototype; incomplete constraints and references
+SpatialRepresentation,geom,"geometry(Geometry,4326) NOT NULL",cg_spatial_representation,prototype; incomplete constraints and references
+SpatialRepresentation,policy_version,text NOT NULL,cg_spatial_representation,prototype; incomplete constraints and references
+IndividualPlant,identity,planting + UUID,cg_individual_plant,logical only; physical field mapping pending
+FormulationComponent,identity,formulation revision + component UUID,cg_formulation_component,logical only; physical field mapping pending
+ResourceRole,id,uuid PRIMARY KEY,cg_resource_role,prototype; incomplete constraints and references
+ResourceRole,resource_uuid,uuid NOT NULL,cg_resource_role,prototype; incomplete constraints and references
+ResourceRole,account_uuid,uuid,cg_resource_role,prototype; incomplete constraints and references
+ResourceRole,organization_uuid,uuid,cg_resource_role,prototype; incomplete constraints and references
+ResourceRole,role,text NOT NULL,cg_resource_role,prototype; incomplete constraints and references
+ResourceRole,valid_from,timestamptz NOT NULL,cg_resource_role,prototype; incomplete constraints and references
+ResourceRole,valid_until,timestamptz,cg_resource_role,prototype; incomplete constraints and references
+MaterialUsage,identity,UUID,cg_material_usage,logical only; physical field mapping pending
+TelemetryReading,id,uuid PRIMARY KEY,cg_telemetry_reading,prototype; incomplete constraints and references
+TelemetryReading,channel_uuid,uuid NOT NULL,cg_telemetry_reading,prototype; incomplete constraints and references
+TelemetryReading,observed_at,timestamptz NOT NULL,cg_telemetry_reading,prototype; incomplete constraints and references
+TelemetryReading,ingested_at,timestamptz NOT NULL,cg_telemetry_reading,prototype; incomplete constraints and references
+TelemetryReading,value,numeric,cg_telemetry_reading,prototype; incomplete constraints and references
+TelemetryReading,unit,text NOT NULL,cg_telemetry_reading,prototype; incomplete constraints and references
+TelemetryReading,quality,text NOT NULL,cg_telemetry_reading,prototype; incomplete constraints and references
+TelemetryReading,calibration_uuid,uuid,cg_telemetry_reading,prototype; incomplete constraints and references

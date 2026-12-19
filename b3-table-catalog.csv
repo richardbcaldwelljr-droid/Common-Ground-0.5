@@ -1,0 +1,41 @@
+resource,table,authority,status
+Consent,cg_consent,specialized storage,draft; B4/B5 verification pending
+ExternalIdentity,cg_external_identity,specialized storage,draft; B4/B5 verification pending
+Forecast,cg_forecast,specialized storage,draft; B4/B5 verification pending
+EquipmentLoan,cg_equipment_loan,specialized storage,draft; B4/B5 verification pending
+Observation,cg_observation,specialized storage,draft; B4/B5 verification pending
+DeviceCommand,cg_device_command,specialized storage,draft; B4/B5 verification pending
+SeedLot,cg_seed_lot,specialized storage,draft; B4/B5 verification pending
+StockMovement,cg_stock_movement,specialized storage,draft; B4/B5 verification pending
+Reservation,cg_reservation,specialized storage,draft; B4/B5 verification pending
+PlotAllocation,cg_plot_allocation,specialized storage,draft; B4/B5 verification pending
+SpatialRepresentation,cg_spatial_representation,specialized storage,draft; B4/B5 verification pending
+ResourceRole,cg_resource_role,specialized storage,draft; B4/B5 verification pending
+TelemetryReading,cg_telemetry_reading,specialized storage,draft; B4/B5 verification pending
+AuditEvent,cg_audit_event,specialized storage,draft; B4/B5 verification pending
+Job,cg_job,specialized storage,draft; B4/B5 verification pending
+AccessGrant,cg_access_grant,specialized storage,draft; B4/B5 verification pending
+RightsGrant,cg_rights_grant,specialized storage,draft; B4/B5 verification pending
+AgreementAcceptance,cg_agreement_acceptance,specialized storage,draft; B4/B5 verification pending
+StagedRecord,cg_staged_record,specialized storage,draft; B4/B5 verification pending
+ImportChange,cg_import_change,specialized storage,draft; B4/B5 verification pending
+SpatialFeature,cg_spatial_feature,specialized storage,draft; B4/B5 verification pending
+AutomationRun,cg_automation_run,specialized storage,draft; B4/B5 verification pending
+BatchInput,cg_batch_input,specialized storage,draft; B4/B5 verification pending
+DosingEvent,cg_dosing_event,specialized storage,draft; B4/B5 verification pending
+HarvestLot,cg_harvest_lot,specialized storage,draft; B4/B5 verification pending
+PantryLot,cg_pantry_lot,specialized storage,draft; B4/B5 verification pending
+Registration,cg_registration,specialized storage,draft; B4/B5 verification pending
+CollectionItem,cg_collection_item,specialized storage,draft; B4/B5 verification pending
+MediaReference,cg_media_reference,specialized storage,draft; B4/B5 verification pending
+Contributor,cg_contributor,specialized storage,draft; B4/B5 verification pending
+PublicationEmbed,cg_publication_embed,specialized storage,draft; B4/B5 verification pending
+AssessmentAttempt,cg_assessment_attempt,specialized storage,draft; B4/B5 verification pending
+RestoreConflict,cg_restore_conflict,specialized storage,draft; B4/B5 verification pending
+SyncConflict,cg_sync_conflict,specialized storage,draft; B4/B5 verification pending
+Transfer,cg_transfer,specialized storage,draft; B4/B5 verification pending
+RegulatoryDecision,cg_regulatory_decision,specialized storage,draft; B4/B5 verification pending
+MaterialUsage,cg_material_usage,specialized storage,draft; B4/B5 verification pending
+supporting infrastructure,cg_inventory_position,specialized storage,draft; B4/B5 verification pending
+supporting infrastructure,cg_command_receipt,specialized storage,draft; B4/B5 verification pending
+supporting infrastructure,cg_outbox,specialized storage,draft; B4/B5 verification pending

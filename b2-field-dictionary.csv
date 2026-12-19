@@ -1,0 +1,1009 @@
+resource,field,type,required,default,validation,storage,status
+Dashboard,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+Dashboard,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+Dashboard,state,enum,yes,none,draft>active>archived,domain field,candidate; semantic verification pending
+Dashboard,title,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Dashboard,layout,structured typed data (schema pending),review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+IdentityConnection,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+IdentityConnection,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+IdentityConnection,state,enum,yes,none,pending>verified>revoked,domain field,candidate; semantic verification pending
+IdentityConnection,issuer,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+IdentityConnection,external_subject,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+IdentityConnection,verified_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+IdentityConnection,ref:linked account,typed reference to Account,1,none,issuer and subject globally unique; deletion: revoke and remove credentials,relationship mapping; B4,candidate; semantic verification pending
+SecurityCredential,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+SecurityCredential,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+SecurityCredential,state,enum,yes,none,enrolled>active>revoked/expired,domain field,candidate; semantic verification pending
+SecurityCredential,credential_kind,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+SecurityCredential,secret_reference,string/text,review,none,opaque secret manager reference; never store secret value,domain field,candidate; semantic verification pending
+SecurityCredential,expires_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+SecurityCredential,revoked_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+SecurityCredential,ref:credential holder,typed reference to Account,1,none,credential belongs to one account; deletion: revoke and erase secret material,relationship mapping; B4,candidate; semantic verification pending
+PrivacyPreference,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+PrivacyPreference,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+PrivacyPreference,state,enum,yes,none,active>superseded,domain field,candidate; semantic verification pending
+PrivacyPreference,purpose,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+PrivacyPreference,audience,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+PrivacyPreference,effective_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+PrivacyPreference,ref:subject,typed reference to Account,1,none,unique active preference key per account; deletion: purge with account subject to holds,relationship mapping; B4,candidate; semantic verification pending
+AccountRequest,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+AccountRequest,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+AccountRequest,state,enum,yes,none,submitted>verified>approved/rejected>completed,domain field,candidate; semantic verification pending
+AccountRequest,request_kind,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+AccountRequest,requested_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+AccountRequest,completed_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+AccountRequest,ref:subject,typed reference to Account,1,none,request history restricted; deletion: retain minimized evidence per policy,relationship mapping; B4,candidate; semantic verification pending
+GuardianLink,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+GuardianLink,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+GuardianLink,state,enum,yes,none,pending>verified>revoked/expired,domain field,candidate; semantic verification pending
+GuardianLink,verified_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+GuardianLink,expires_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+GuardianLink,authority_evidence,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+GuardianLink,ref:guardian,typed reference to Account,1,none,distinct accounts; verified authority; deletion: revoke link; retain restricted evidence,relationship mapping; B4,candidate; semantic verification pending
+GuardianLink,ref:child,typed reference to Account,1,none,distinct accounts; verified authority; deletion: revoke link; retain restricted evidence,relationship mapping; B4,candidate; semantic verification pending
+Delegation,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+Delegation,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+Delegation,state,enum,yes,none,offered>accepted>revoked/expired,domain field,candidate; semantic verification pending
+Delegation,actions,structured typed data (schema pending),review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Delegation,starts_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Delegation,expires_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Delegation,ref:grantor,typed reference to Account,1,none,distinct accounts; bounded authority; deletion: revoke on closure,relationship mapping; B4,candidate; semantic verification pending
+Delegation,ref:delegate,typed reference to Account,1,none,distinct accounts; bounded authority; deletion: revoke on closure,relationship mapping; B4,candidate; semantic verification pending
+Delegation,ref:delegated target,typed reference to ResourceIdentity,0..1,none,absent only for explicit scoped capability; deletion: revoke target-specific delegation,relationship mapping; B4,candidate; semantic verification pending
+License,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+License,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+License,state,enum,yes,none,registered>deprecated,domain field,candidate; semantic verification pending
+License,identifier,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+License,version,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+License,legal_url,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+RightsPolicy,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+RightsPolicy,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+RightsPolicy,state,enum,yes,none,draft>approved>active>superseded,domain field,candidate; semantic verification pending
+RightsPolicy,purpose,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+RightsPolicy,allowed_actions,structured typed data (schema pending),review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+RightsPolicy,audience,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+RightsPolicy,ref:default eligible license,typed reference to License,0..*,none,policy version pins license versions; deletion: restrict deletion of referenced versions,relationship mapping; B4,candidate; semantic verification pending
+Provenance,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+Provenance,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+Provenance,state,enum,yes,none,recorded>challenged>superseded,domain field,candidate; semantic verification pending
+Provenance,source_locator,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Provenance,retrieved_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Provenance,digest,string/text,review,none,SHA-256 hex digest; verify against referenced bytes,domain field,candidate; semantic verification pending
+Provenance,ref:asserted resource,typed reference to ResourceIdentity,1,none,pin resource revision; deletion: preserve evidence with tombstone,relationship mapping; B4,candidate; semantic verification pending
+Provenance,ref:evidence source,typed reference to Source,1,none,pin source version or retrieval evidence; deletion: retain historical source,relationship mapping; B4,candidate; semantic verification pending
+Agreement,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+Agreement,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+Agreement,state,enum,yes,none,draft>published>superseded,domain field,candidate; semantic verification pending
+Agreement,title,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Agreement,version,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Agreement,effective_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Agreement,terms_digest,string/text,review,none,SHA-256 hex digest; verify against referenced bytes,domain field,candidate; semantic verification pending
+RightsCase,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+RightsCase,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+RightsCase,state,enum,yes,none,opened>investigating>resolved>appealed/closed,domain field,candidate; semantic verification pending
+RightsCase,reason,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+RightsCase,opened_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+RightsCase,resolved_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+RightsCase,ref:disputed target,typed reference to ResourceIdentity,1,none,preserve evidence snapshot; deletion: retain tombstone and restricted case,relationship mapping; B4,candidate; semantic verification pending
+Attribution,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+Attribution,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+Attribution,state,enum,yes,none,recorded>corrected,domain field,candidate; semantic verification pending
+Attribution,credited_name,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Attribution,credit_text,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Attribution,source_url,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Attribution,ref:credited resource,typed reference to ResourceIdentity,1,none,pin revision; deletion: retain with surviving publication,relationship mapping; B4,candidate; semantic verification pending
+Attribution,ref:credited source,typed reference to Source,0..1,none,direct contributor credit allowed; role gap; deletion: preserve credit evidence,relationship mapping; B4,candidate; semantic verification pending
+Attribution,ref:creator,typed reference to ResourceRole,1..*,none,role bound to source or explicitly named target; principal XOR; enforce TAR1 contract; preserve historical role evidence; deletion: restrict or retain lawful evidence; policy review,relationship mapping; B4,candidate; semantic verification pending
+Source,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+Source,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+Source,state,enum,yes,none,proposed>approved>suspended/retired,domain field,candidate; semantic verification pending
+Source,title,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Source,locator,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Source,retrieved_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+ImportRun,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+ImportRun,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+ImportRun,state,enum,yes,none,queued>fetching>staged>reviewed>committed/failed,domain field,candidate; semantic verification pending
+ImportRun,started_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+ImportRun,finished_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+ImportRun,input_digest,string/text,review,none,SHA-256 hex digest; verify against referenced bytes,domain field,candidate; semantic verification pending
+ImportRun,ref:import origin,typed reference to Source,1,none,source version pinned; deletion: retain historical source,relationship mapping; B4,candidate; semantic verification pending
+ReviewCase,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+ReviewCase,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+ReviewCase,state,enum,yes,none,opened>assigned>decided>appealed/closed,domain field,candidate; semantic verification pending
+ReviewCase,reason,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+ReviewCase,decision_note,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+ReviewCase,decided_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+ReviewCase,ref:review target,typed reference to ResourceIdentity,1,none,pin reviewed revision; deletion: retain restricted case evidence,relationship mapping; B4,candidate; semantic verification pending
+KnowledgePackage,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+KnowledgePackage,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+KnowledgePackage,state,enum,yes,none,draft>active>retired,domain field,candidate; semantic verification pending
+KnowledgePackage,title,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+KnowledgePackage,namespace,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+KnowledgePackage,ref:publisher source,typed reference to Source,1,none,publisher namespace verified; deletion: retire package; retain releases,relationship mapping; B4,candidate; semantic verification pending
+PackageRelease,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+PackageRelease,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+PackageRelease,state,enum,yes,none,draft>validated>released>withdrawn,domain field,candidate; semantic verification pending
+PackageRelease,version,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+PackageRelease,manifest_digest,string/text,review,none,SHA-256 hex digest; verify against referenced bytes,domain field,candidate; semantic verification pending
+PackageRelease,released_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+PackageRelease,ref:parent package,typed reference to KnowledgePackage,1,none,unique version within package; deletion: restrict deletion while release retained,relationship mapping; B4,candidate; semantic verification pending
+Taxon,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+Taxon,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+Taxon,state,enum,yes,none,proposed>accepted>superseded; rejected alternative,domain field,candidate; semantic verification pending
+Taxon,authority_namespace,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Taxon,concept_identifier,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Taxon,classification_release,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Taxon,rank,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Taxon,ref:authority,typed reference to Source,1,none,validate endpoint scope and pinned revision where applicable; deletion: restrict or retain lawful evidence; policy review,relationship mapping; B4,candidate; semantic verification pending
+Taxon,ref:classification parent,typed reference to Taxon,0..1,none,same classification release; acyclic; reject self-reference and cycles under concurrent writes; deletion: restrict while required; retention and privacy policy apply,relationship mapping; B4,candidate; semantic verification pending
+TaxonName,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+TaxonName,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+TaxonName,state,enum,yes,none,proposed>verified>superseded,domain field,candidate; semantic verification pending
+TaxonName,scientific_name,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+TaxonName,nomenclatural_code,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+TaxonName,authorship,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+TaxonName,name_identifier,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+TaxonName,ref:name usage concept,typed reference to Taxon,1,none,many usages per concept; name alone not unique; deletion: retain historical usage,relationship mapping; B4,candidate; semantic verification pending
+Cultivar,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+Cultivar,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+Cultivar,state,enum,yes,none,proposed>verified>disputed>superseded,domain field,candidate; semantic verification pending
+Cultivar,denomination,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Cultivar,registration_namespace,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Cultivar,registration_identifier,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Cultivar,ref:classification,typed reference to Taxon,0..1,none,unresolved classification allowed; hybrids require separate parent roles; deletion: retain concept revision,relationship mapping; B4,candidate; semantic verification pending
+Cultivar,ref:parent,typed reference to Cultivar,0..*,none,validate endpoint scope and pinned revision where applicable; reject self-reference and directed cycles; validate under concurrent writes; deletion: restrict or retain lawful evidence; policy review,relationship mapping; B4,candidate; semantic verification pending
+Accession,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+Accession,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+Accession,state,enum,yes,none,registered>available>restricted or lost; historical record retained,domain field,candidate; semantic verification pending
+Accession,collection_namespace,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Accession,accession_number,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Accession,acquired_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Accession,ref:named cultivar,typed reference to Cultivar,0..1,none,unnamed accession allowed; deletion: retain historical classification,relationship mapping; B4,candidate; semantic verification pending
+Accession,ref:taxonomic assignment,typed reference to Taxon,0..1,none,unknown assignment explicit; verify consistency with cultivar; deletion: retain historical classification,relationship mapping; B4,candidate; semantic verification pending
+Accession,ref:issuer,typed reference to Organization,0..1,none,validate endpoint scope and pinned revision where applicable; deletion: restrict or retain lawful evidence; policy review,relationship mapping; B4,candidate; semantic verification pending
+Accession,ref:parent accession,typed reference to Accession,0..*,none,validate endpoint scope and pinned revision where applicable; reject self-reference and directed cycles; validate under concurrent writes; deletion: restrict or retain lawful evidence; policy review,relationship mapping; B4,candidate; semantic verification pending
+TraitDefinition,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+TraitDefinition,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+TraitDefinition,state,enum,yes,none,draft>approved>retired,domain field,candidate; semantic verification pending
+TraitDefinition,code,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+TraitDefinition,value_kind,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+TraitDefinition,applicability,structured typed data (schema pending),review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+TraitDefinition,allowed_values,structured typed data (schema pending),review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+TraitDefinition,ref:applicability scope,typed reference to Taxon,0..*,none,empty means explicitly global only; multiple scopes need junction; deletion: restrict removal of used definitions,relationship mapping; B4,candidate; semantic verification pending
+TraitDefinition,ref:allowed units,typed reference to Unit,0..*,none,validate endpoint scope and pinned revision where applicable; deletion: restrict or retain lawful evidence; policy review,relationship mapping; B4,candidate; semantic verification pending
+TraitAssertion,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+TraitAssertion,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+TraitAssertion,state,enum,yes,none,submitted>reviewed>accepted or disputed or rejected>superseded,domain field,candidate; semantic verification pending
+TraitAssertion,value,structured typed data (schema pending),review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+TraitAssertion,context,structured typed data (schema pending),review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+TraitAssertion,uncertainty,decimal (precision pending),review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+TraitAssertion,qualifier,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+TraitAssertion,ref:definition version,typed reference to TraitDefinition,1,none,validate datatype and unit against pinned version; deletion: restrict; retain version,relationship mapping; B4,candidate; semantic verification pending
+TraitAssertion,ref:subject,typed reference to ResourceIdentity,1,none,subject type must match applicability; deletion: retain or redact according to rights,relationship mapping; B4,candidate; semantic verification pending
+TraitAssertion,ref:supporting evidence,typed reference to Provenance,1..*,none,at least one evidence record before acceptance; deletion: retain evidence or withdraw assertion,relationship mapping; B4,candidate; semantic verification pending
+TraitAssertion,ref:supersedes,typed reference to TraitAssertion,0..1,none,validate endpoint scope and pinned revision where applicable; reject self-reference and directed cycles; validate under concurrent writes; deletion: restrict or retain lawful evidence; policy review,relationship mapping; B4,candidate; semantic verification pending
+BiologicalRelation,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+BiologicalRelation,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+BiologicalRelation,state,enum,yes,none,submitted>reviewed>accepted or disputed or rejected>superseded,domain field,candidate; semantic verification pending
+BiologicalRelation,relation_type,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+BiologicalRelation,context,structured typed data (schema pending),review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+BiologicalRelation,ref:supporting evidence,typed reference to Provenance,1..*,none,accepted relation requires evidence and context; deletion: retain evidence or withdraw,relationship mapping; B4,candidate; semantic verification pending
+BiologicalRelation,ref:typed subject,typed reference to ResourceIdentity,1,none,relation type validates subject; deletion: restrict while required; retention and privacy policy apply,relationship mapping; B4,candidate; semantic verification pending
+BiologicalRelation,ref:typed object,typed reference to ResourceIdentity,1,none,relation type validates object; deletion: restrict while required; retention and privacy policy apply,relationship mapping; B4,candidate; semantic verification pending
+Location,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+Location,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+Location,state,enum,yes,none,created>active>restricted>archived or purged,domain field,candidate; semantic verification pending
+Location,label,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Location,timezone,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+SpatialLayer,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+SpatialLayer,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+SpatialLayer,state,enum,yes,none,registered>validated>published>superseded or withdrawn,domain field,candidate; semantic verification pending
+SpatialLayer,title,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+SpatialLayer,release_identifier,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+SpatialLayer,crs,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+SpatialLayer,ref:dataset origin,typed reference to Source,1,none,pin source release and license; deletion: retain provenance,relationship mapping; B4,candidate; semantic verification pending
+ClimateObservation,base_uuid,UUID,yes,none,same authoritative base UUID; no second identity,base reference,candidate; semantic verification pending
+ClimateObservation,variable,string/text,review,none,validate against domain contract; no implicit default,extension field,candidate; semantic verification pending
+ClimateObservation,aggregation_period,string/text,review,none,validate against domain contract; no implicit default,extension field,candidate; semantic verification pending
+ClimateObservation,ref:base identity,typed reference to Observation,1,none,unique extension per base observation; no independent UUID; deletion: delete extension only with authorized base purge,relationship mapping; B4,candidate; semantic verification pending
+SpatialAlert,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+SpatialAlert,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+SpatialAlert,state,enum,yes,none,generated>active>acknowledged or expired or withdrawn,domain field,candidate; semantic verification pending
+SpatialAlert,alert_kind,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+SpatialAlert,valid_until,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+SpatialAlert,dedupe_key,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+SpatialAlert,ref:affected target,typed reference to Location,1,none,recipient authorization independent of target; deletion: withdraw or redact alert,relationship mapping; B4,candidate; semantic verification pending
+SpatialAlert,ref:recipient,typed reference to Account,1..*,none,validate endpoint scope and pinned revision where applicable; deletion: restrict or retain lawful evidence; policy review,relationship mapping; B4,candidate; semantic verification pending
+Garden,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+Garden,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+Garden,state,enum,yes,none,planned>active>closed,domain field,candidate; semantic verification pending
+Garden,title,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Garden,timezone,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Garden,description,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Garden,ref:Location,typed reference to Location,1,none,same authorized scope; pin revision where historical; deletion: restrict destructive deletion; preserve history subject to retention and privacy,relationship mapping; B4,candidate; semantic verification pending
+Garden,ref:owner,typed reference to ResourceRole,1,none,role bound to garden; principal XOR; owner unique active; caretaker scoped grant; deletion: restrict or retain lawful evidence; policy review,relationship mapping; B4,candidate; semantic verification pending
+Garden,ref:caretaker,typed reference to ResourceRole,0..*,none,role bound to garden; principal XOR; owner unique active; caretaker scoped grant; deletion: restrict or retain lawful evidence; policy review,relationship mapping; B4,candidate; semantic verification pending
+GrowingSpace,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+GrowingSpace,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+GrowingSpace,state,enum,yes,none,planned>active>retired,domain field,candidate; semantic verification pending
+GrowingSpace,label,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+GrowingSpace,space_kind,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+GrowingSpace,ref:Garden,typed reference to Garden,1,none,same authorized scope; pin revision where historical; deletion: restrict destructive deletion; preserve history subject to retention and privacy,relationship mapping; B4,candidate; semantic verification pending
+GrowingSpace,ref:parent,typed reference to GrowingSpace,0..1,none,Same garden; acyclic hierarchy; deletion: restrict or retain lawful evidence; policy review,relationship mapping; B4,candidate; semantic verification pending
+GrowingSpace,ref:geometry revision,typed reference to Revision,1,none,validate endpoint scope and pinned revision where applicable; deletion: restrict or retain lawful evidence; policy review,relationship mapping; B4,candidate; semantic verification pending
+Planting,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+Planting,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+Planting,state,enum,yes,none,planned>sown>established>ended,domain field,candidate; semantic verification pending
+Planting,planted_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Planting,quantity,integer,review,none,nonnegative; domain-specific bounds and units apply,domain field,candidate; semantic verification pending
+Planting,planting_kind,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Planting,ref:GrowingSpace,typed reference to GrowingSpace,1,none,same authorized scope; pin revision where historical; deletion: restrict destructive deletion; preserve history subject to retention and privacy,relationship mapping; B4,candidate; semantic verification pending
+Planting,ref:crop concept,typed reference to Taxon,1,none,pin concept version; deletion: restrict destructive deletion; preserve history subject to retention and privacy,relationship mapping; B4,candidate; semantic verification pending
+Planting,ref:cultivar,typed reference to Cultivar,0..1,none,compatible with taxon; deletion: restrict destructive deletion; preserve history subject to retention and privacy,relationship mapping; B4,candidate; semantic verification pending
+Planting,ref:parent cohort,typed reference to Planting,0..*,none,validate endpoint scope and pinned revision where applicable; reject self-reference and directed cycles; validate under concurrent writes; deletion: restrict or retain lawful evidence; policy review,relationship mapping; B4,candidate; semantic verification pending
+Layout,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+Layout,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+Layout,state,enum,yes,none,draft>approved>superseded,domain field,candidate; semantic verification pending
+Layout,title,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Layout,scale,decimal (precision pending),review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Layout,ref:GrowingSpace,typed reference to GrowingSpace,1,none,same authorized scope; pin revision where historical; deletion: restrict destructive deletion; preserve history subject to retention and privacy,relationship mapping; B4,candidate; semantic verification pending
+CropPlan,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+CropPlan,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+CropPlan,state,enum,yes,none,draft>approved>superseded,domain field,candidate; semantic verification pending
+CropPlan,season_start,date,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+CropPlan,season_end,date,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+CropPlan,ref:Garden,typed reference to Garden,1,none,same authorized scope; pin revision where historical; deletion: restrict destructive deletion; preserve history subject to retention and privacy,relationship mapping; B4,candidate; semantic verification pending
+PropagationEvent,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+PropagationEvent,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+PropagationEvent,state,enum,yes,none,recorded>corrected,domain field,candidate; semantic verification pending
+PropagationEvent,method,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+PropagationEvent,occurred_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+PropagationEvent,quantity,integer,review,none,nonnegative; domain-specific bounds and units apply,domain field,candidate; semantic verification pending
+PropagationEvent,ref:Planting,typed reference to Planting,1,none,same authorized scope; pin revision where historical; deletion: restrict destructive deletion; preserve history subject to retention and privacy,relationship mapping; B4,candidate; semantic verification pending
+PropagationEvent,ref:parent and rootstock,typed reference to IndividualPlant,0..*,none,validate endpoint scope and pinned revision where applicable; deletion: restrict or retain lawful evidence; policy review,relationship mapping; B4,candidate; semantic verification pending
+PlantObservation,base_uuid,UUID,yes,none,same authoritative base UUID; no second identity,base reference,candidate; semantic verification pending
+PlantObservation,phenological_stage,string/text,review,none,validate against domain contract; no implicit default,extension field,candidate; semantic verification pending
+PlantObservation,condition_code,string/text,review,none,validate against domain contract; no implicit default,extension field,candidate; semantic verification pending
+PlantObservation,ref:Planting,typed reference to Planting,1,none,same authorized scope; pin revision where historical; deletion: restrict destructive deletion; preserve history subject to retention and privacy,relationship mapping; B4,candidate; semantic verification pending
+PlantObservation,ref:Observation,typed reference to Observation,1,none,unique base observation per extension type; deletion: restrict destructive deletion; preserve history subject to retention and privacy,relationship mapping; B4,candidate; semantic verification pending
+DesignTemplate,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+DesignTemplate,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+DesignTemplate,state,enum,yes,none,draft>released>withdrawn,domain field,candidate; semantic verification pending
+DesignTemplate,title,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+DesignTemplate,template_kind,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+MaterialList,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+MaterialList,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+MaterialList,state,enum,yes,none,draft>approved>superseded,domain field,candidate; semantic verification pending
+MaterialList,title,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+MaterialList,purpose,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+MaterialList,ref:DesignTemplate,typed reference to DesignTemplate,1,none,same authorized scope; pin revision where historical; deletion: restrict destructive deletion; preserve history subject to retention and privacy,relationship mapping; B4,candidate; semantic verification pending
+TaskTemplate,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+TaskTemplate,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+TaskTemplate,state,enum,yes,none,draft>active>retired,domain field,candidate; semantic verification pending
+TaskTemplate,title,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+TaskTemplate,recurrence,structured typed data (schema pending),review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+TaskTemplate,ref:applicable taxon,typed reference to Taxon,0..1,none,generic templates permitted; deletion: restrict destructive deletion; preserve history subject to retention and privacy,relationship mapping; B4,candidate; semantic verification pending
+Task,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+Task,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+Task,state,enum,yes,none,pending>scheduled>completed/cancelled,domain field,candidate; semantic verification pending
+Task,title,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Task,due_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Task,completed_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Task,override_reason,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Task,ref:template revision,typed reference to TaskTemplate,0..1,none,manual tasks permitted; deletion: restrict destructive deletion; preserve history subject to retention and privacy,relationship mapping; B4,candidate; semantic verification pending
+Task,ref:ResourceIdentity,typed reference to ResourceIdentity,1,none,same authorized scope; pin revision where historical; deletion: restrict destructive deletion; preserve history subject to retention and privacy,relationship mapping; B4,candidate; semantic verification pending
+Task,ref:prerequisite,typed reference to Task,0..*,none,DAG; same authorized scope; reject cycles; deletion: restrict or retain lawful evidence; policy review,relationship mapping; B4,candidate; semantic verification pending
+Task,ref:assignee,typed reference to ResourceRole,0..*,none,validate endpoint scope and pinned revision where applicable; deletion: restrict or retain lawful evidence; policy review,relationship mapping; B4,candidate; semantic verification pending
+Calendar,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+Calendar,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+Calendar,state,enum,yes,none,active>archived,domain field,candidate; semantic verification pending
+Calendar,title,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Calendar,timezone,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Calendar,ref:owner,typed reference to ResourceRole,1,none,validate endpoint scope and pinned revision where applicable; deletion: restrict or retain lawful evidence; policy review,relationship mapping; B4,candidate; semantic verification pending
+CalendarEntry,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+CalendarEntry,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+CalendarEntry,state,enum,yes,none,scheduled>cancelled/completed,domain field,candidate; semantic verification pending
+CalendarEntry,starts_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+CalendarEntry,ends_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+CalendarEntry,all_day,boolean,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+CalendarEntry,ref:Calendar,typed reference to Calendar,1,none,same authorized scope; pin revision where historical; deletion: restrict destructive deletion; preserve history subject to retention and privacy,relationship mapping; B4,candidate; semantic verification pending
+CalendarEntry,ref:Task,typed reference to Task,1,none,same authorized scope; pin revision where historical; deletion: restrict destructive deletion; preserve history subject to retention and privacy,relationship mapping; B4,candidate; semantic verification pending
+Notification,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+Notification,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+Notification,state,enum,yes,none,queued>sent/failed/suppressed,domain field,candidate; semantic verification pending
+Notification,purpose,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Notification,dedupe_key,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Notification,expires_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Notification,delivered_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Notification,ref:Account,typed reference to Account,1,none,same authorized scope; pin revision where historical; deletion: restrict destructive deletion; preserve history subject to retention and privacy,relationship mapping; B4,candidate; semantic verification pending
+AutomationRule,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+AutomationRule,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+AutomationRule,state,enum,yes,none,draft>enabled>disabled,domain field,candidate; semantic verification pending
+AutomationRule,trigger,structured typed data (schema pending),review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+AutomationRule,conditions,structured typed data (schema pending),review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+AutomationRule,requested_action,structured typed data (schema pending),review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+AutomationRule,cooldown_seconds,integer,review,none,nonnegative; domain-specific bounds and units apply,domain field,candidate; semantic verification pending
+AutomationRule,ref:ResourceIdentity,typed reference to ResourceIdentity,1,none,same authorized scope; pin revision where historical; deletion: restrict destructive deletion; preserve history subject to retention and privacy,relationship mapping; B4,candidate; semantic verification pending
+EmergencyPlan,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+EmergencyPlan,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+EmergencyPlan,state,enum,yes,none,draft>approved>superseded,domain field,candidate; semantic verification pending
+EmergencyPlan,title,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+EmergencyPlan,response_steps,structured typed data (schema pending),review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+EmergencyPlan,ref:Garden,typed reference to Garden,1,none,same authorized scope; pin revision where historical; deletion: restrict destructive deletion; preserve history subject to retention and privacy,relationship mapping; B4,candidate; semantic verification pending
+SoilSample,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+SoilSample,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+SoilSample,state,enum,yes,none,collected>submitted>archived,domain field,candidate; semantic verification pending
+SoilSample,sampled_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+SoilSample,depth_mm,decimal (precision pending),review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+SoilSample,sampling_method,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+SoilSample,ref:GrowingSpace,typed reference to GrowingSpace,1,none,same authorized scope; pin revision where historical; deletion: restrict destructive deletion; preserve history subject to retention and privacy,relationship mapping; B4,candidate; semantic verification pending
+LabResult,base_uuid,UUID,yes,none,same authoritative base UUID; no second identity,base reference,candidate; semantic verification pending
+LabResult,analyte,string/text,review,none,validate against domain contract; no implicit default,extension field,candidate; semantic verification pending
+LabResult,detection_limit,decimal (precision pending),review,none,validate against domain contract; no implicit default,extension field,candidate; semantic verification pending
+LabResult,qualifier,string/text,review,none,validate against domain contract; no implicit default,extension field,candidate; semantic verification pending
+LabResult,ref:SoilSample,typed reference to SoilSample,1,none,same authorized scope; pin revision where historical; deletion: restrict destructive deletion; preserve history subject to retention and privacy,relationship mapping; B4,candidate; semantic verification pending
+LabResult,ref:Observation,typed reference to Observation,1,none,unique base observation per extension type; deletion: restrict destructive deletion; preserve history subject to retention and privacy,relationship mapping; B4,candidate; semantic verification pending
+SoilTreatment,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+SoilTreatment,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+SoilTreatment,state,enum,yes,none,planned>applied/cancelled>corrected,domain field,candidate; semantic verification pending
+SoilTreatment,applied_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+SoilTreatment,method,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+SoilTreatment,ref:GrowingSpace,typed reference to GrowingSpace,1,none,same authorized scope; pin revision where historical; deletion: restrict destructive deletion; preserve history subject to retention and privacy,relationship mapping; B4,candidate; semantic verification pending
+CompostBatch,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+CompostBatch,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+CompostBatch,state,enum,yes,none,started>processing>mature/failed>closed,domain field,candidate; semantic verification pending
+CompostBatch,started_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+CompostBatch,finished_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+CompostBatch,batch_code,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+CompostBatch,ref:Garden,typed reference to Garden,1,none,same authorized scope; pin revision where historical; deletion: restrict destructive deletion; preserve history subject to retention and privacy,relationship mapping; B4,candidate; semantic verification pending
+BatchObservation,base_uuid,UUID,yes,none,same authoritative base UUID; no second identity,base reference,candidate; semantic verification pending
+BatchObservation,measurement_kind,string/text,review,none,validate against domain contract; no implicit default,extension field,candidate; semantic verification pending
+BatchObservation,ref:CompostBatch,typed reference to CompostBatch,1,none,same authorized scope; pin revision where historical; deletion: restrict destructive deletion; preserve history subject to retention and privacy,relationship mapping; B4,candidate; semantic verification pending
+BatchObservation,ref:Observation,typed reference to Observation,1,none,unique base observation per extension type; deletion: restrict destructive deletion; preserve history subject to retention and privacy,relationship mapping; B4,candidate; semantic verification pending
+MediaFormula,base_uuid,UUID,yes,none,same authoritative base UUID; no second identity,base reference,candidate; semantic verification pending
+MediaFormula,basis,string/text,review,none,validate against domain contract; no implicit default,extension field,candidate; semantic verification pending
+MediaFormula,ref:Formulation,typed reference to Formulation,1,none,same authorized scope; pin revision where historical; deletion: restrict destructive deletion; preserve history subject to retention and privacy,relationship mapping; B4,candidate; semantic verification pending
+GrowingMediaBatch,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+GrowingMediaBatch,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+GrowingMediaBatch,state,enum,yes,none,mixed>in-use>retired,domain field,candidate; semantic verification pending
+GrowingMediaBatch,batch_code,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+GrowingMediaBatch,mixed_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+GrowingMediaBatch,ref:MediaFormula,typed reference to MediaFormula,1,none,same authorized scope; pin revision where historical; deletion: restrict destructive deletion; preserve history subject to retention and privacy,relationship mapping; B4,candidate; semantic verification pending
+GrowingMediaBatch,ref:actual inputs,typed reference to BatchInput,1..*,none,validate endpoint scope and pinned revision where applicable; deletion: restrict or retain lawful evidence; policy review,relationship mapping; B4,candidate; semantic verification pending
+InfrastructureAsset,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+InfrastructureAsset,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+InfrastructureAsset,state,enum,yes,none,planned>installed>retired,domain field,candidate; semantic verification pending
+InfrastructureAsset,label,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+InfrastructureAsset,asset_kind,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+InfrastructureAsset,commissioned_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+InfrastructureAsset,ref:Garden,typed reference to Garden,1,none,same authorized scope; pin revision where historical; deletion: restrict destructive deletion; preserve history subject to retention and privacy,relationship mapping; B4,candidate; semantic verification pending
+HydroSystem,base_uuid,UUID,yes,none,same authoritative base UUID; no second identity,base reference,candidate; semantic verification pending
+HydroSystem,system_kind,string/text,review,none,validate against domain contract; no implicit default,extension field,candidate; semantic verification pending
+HydroSystem,circulation_mode,string/text,review,none,validate against domain contract; no implicit default,extension field,candidate; semantic verification pending
+HydroSystem,ref:InfrastructureAsset,typed reference to InfrastructureAsset,1,none,unique asset extension; deletion: restrict destructive deletion; preserve history subject to retention and privacy,relationship mapping; B4,candidate; semantic verification pending
+Reservoir,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+Reservoir,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+Reservoir,state,enum,yes,none,installed>active>isolated>retired,domain field,candidate; semantic verification pending
+Reservoir,capacity_l,decimal (precision pending),review,none,nonnegative; domain-specific bounds and units apply,domain field,candidate; semantic verification pending
+Reservoir,working_volume_l,decimal (precision pending),review,none,nonnegative; domain-specific bounds and units apply,domain field,candidate; semantic verification pending
+Reservoir,ref:HydroSystem,typed reference to HydroSystem,1,none,same authorized scope; pin revision where historical; deletion: restrict destructive deletion; preserve history subject to retention and privacy,relationship mapping; B4,candidate; semantic verification pending
+MaintenanceEvent,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+MaintenanceEvent,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+MaintenanceEvent,state,enum,yes,none,scheduled>completed/cancelled,domain field,candidate; semantic verification pending
+MaintenanceEvent,performed_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+MaintenanceEvent,maintenance_kind,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+MaintenanceEvent,ref:InfrastructureAsset,typed reference to InfrastructureAsset,1,none,same authorized scope; pin revision where historical; deletion: restrict destructive deletion; preserve history subject to retention and privacy,relationship mapping; B4,candidate; semantic verification pending
+Device,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+Device,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+Device,state,enum,yes,none,registered>active>disabled>retired,domain field,candidate; semantic verification pending
+Device,manufacturer,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Device,model,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Device,serial_number,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Device,ref:InfrastructureAsset,typed reference to InfrastructureAsset,1,none,same authorized scope; pin revision where historical; deletion: restrict destructive deletion; preserve history subject to retention and privacy,relationship mapping; B4,candidate; semantic verification pending
+Calibration,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+Calibration,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+Calibration,state,enum,yes,none,proposed>valid>expired/superseded,domain field,candidate; semantic verification pending
+Calibration,calibrated_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Calibration,expires_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Calibration,method,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Calibration,coefficients,structured typed data (schema pending),review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Calibration,ref:Device,typed reference to Device,1,none,same authorized scope; pin revision where historical; deletion: restrict destructive deletion; preserve history subject to retention and privacy,relationship mapping; B4,candidate; semantic verification pending
+DeviceConnection,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+DeviceConnection,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+DeviceConnection,state,enum,yes,none,pending>authenticated>revoked,domain field,candidate; semantic verification pending
+DeviceConnection,provider,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+DeviceConnection,external_device_id,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+DeviceConnection,credential_reference,string/text,review,none,opaque secret manager reference; never store secret value,domain field,candidate; semantic verification pending
+DeviceConnection,ref:Device,typed reference to Device,1,none,same authorized scope; pin revision where historical; deletion: restrict destructive deletion; preserve history subject to retention and privacy,relationship mapping; B4,candidate; semantic verification pending
+SafetyPolicy,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+SafetyPolicy,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+SafetyPolicy,state,enum,yes,none,draft>approved>active>superseded,domain field,candidate; semantic verification pending
+SafetyPolicy,limits,structured typed data (schema pending),review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+SafetyPolicy,safe_state,structured typed data (schema pending),review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+SafetyPolicy,watchdog_seconds,integer,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+SafetyPolicy,ref:Device,typed reference to Device,1,none,same authorized scope; pin revision where historical; deletion: restrict destructive deletion; preserve history subject to retention and privacy,relationship mapping; B4,candidate; semantic verification pending
+DeviceAlert,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+DeviceAlert,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+DeviceAlert,state,enum,yes,none,open>acknowledged>resolved,domain field,candidate; semantic verification pending
+DeviceAlert,severity,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+DeviceAlert,alert_code,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+DeviceAlert,detected_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+DeviceAlert,ref:Device,typed reference to Device,1,none,same authorized scope; pin revision where historical; deletion: restrict destructive deletion; preserve history subject to retention and privacy,relationship mapping; B4,candidate; semantic verification pending
+SeedListing,base_uuid,UUID,yes,none,same authoritative base UUID; no second identity,base reference,candidate; semantic verification pending
+SeedListing,collection_class,string/text,review,none,validate against domain contract; no implicit default,extension field,candidate; semantic verification pending
+SeedListing,ref:SeedLot,typed reference to SeedLot,1,none,pin historical revision where applicable; inverse multiplicity and uniqueness require review; deletion: restrict destructive deletion while referenced; retain evidence subject to privacy and retention policy,relationship mapping; B4,candidate; semantic verification pending
+SeedListing,ref:Listing,typed reference to Listing,1,none,pin historical revision where applicable; inverse multiplicity and uniqueness require review; deletion: restrict destructive deletion while referenced; retain evidence subject to privacy and retention policy,relationship mapping; B4,candidate; semantic verification pending
+SeedRequest,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+SeedRequest,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+SeedRequest,state,enum,yes,none,submitted>accepted/rejected/cancelled,domain field,candidate; semantic verification pending
+SeedRequest,requested_quantity,decimal (precision pending),review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+SeedRequest,needed_by,date,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+SeedRequest,ref:SeedListing,typed reference to SeedListing,1,none,pin historical revision where applicable; inverse multiplicity and uniqueness require review; deletion: restrict destructive deletion while referenced; retain evidence subject to privacy and retention policy,relationship mapping; B4,candidate; semantic verification pending
+SeedRequest,ref:Account,typed reference to Account,1,none,pin historical revision where applicable; inverse multiplicity and uniqueness require review; deletion: restrict destructive deletion while referenced; retain evidence subject to privacy and retention policy,relationship mapping; B4,candidate; semantic verification pending
+SeedTransfer,base_uuid,UUID,yes,none,same authoritative base UUID; no second identity,base reference,candidate; semantic verification pending
+SeedTransfer,dispatch_at,UTC datetime,review,none,validate against domain contract; no implicit default,extension field,candidate; semantic verification pending
+SeedTransfer,received_at,UTC datetime,review,none,validate against domain contract; no implicit default,extension field,candidate; semantic verification pending
+SeedTransfer,ref:Transfer,typed reference to Transfer,1,none,pin historical revision where applicable; inverse multiplicity and uniqueness require review; deletion: restrict destructive deletion while referenced; retain evidence subject to privacy and retention policy,relationship mapping; B4,candidate; semantic verification pending
+SeedTransfer,ref:fulfilled reservation,typed reference to Reservation,0..1,none,validate endpoint scope and pinned revision where applicable; deletion: restrict or retain lawful evidence; policy review,relationship mapping; B4,candidate; semantic verification pending
+ViabilityTest,base_uuid,UUID,yes,none,same authoritative base UUID; no second identity,base reference,candidate; semantic verification pending
+ViabilityTest,sample_count,integer,review,none,nonnegative; domain-specific bounds and units apply,extension field,candidate; semantic verification pending
+ViabilityTest,germinated_count,integer,review,none,nonnegative; domain-specific bounds and units apply,extension field,candidate; semantic verification pending
+ViabilityTest,test_method,string/text,review,none,validate against domain contract; no implicit default,extension field,candidate; semantic verification pending
+ViabilityTest,started_at,UTC datetime,review,none,validate against domain contract; no implicit default,extension field,candidate; semantic verification pending
+ViabilityTest,ended_at,UTC datetime,review,none,validate against domain contract; no implicit default,extension field,candidate; semantic verification pending
+ViabilityTest,ref:SeedLot,typed reference to SeedLot,1,none,pin historical revision where applicable; inverse multiplicity and uniqueness require review; deletion: restrict destructive deletion while referenced; retain evidence subject to privacy and retention policy,relationship mapping; B4,candidate; semantic verification pending
+ViabilityTest,ref:Observation,typed reference to Observation,1,none,pin historical revision where applicable; inverse multiplicity and uniqueness require review; deletion: restrict destructive deletion while referenced; retain evidence subject to privacy and retention policy,relationship mapping; B4,candidate; semantic verification pending
+ViabilityTest,ref:storage evidence,typed reference to StorageEvent,0..*,none,Same lot or documented ancestor; deletion: restrict or retain lawful evidence snapshot,relationship mapping; B4,candidate; semantic verification pending
+StorageEvent,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+StorageEvent,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+StorageEvent,state,enum,yes,none,recorded>corrected,domain field,candidate; semantic verification pending
+StorageEvent,occurred_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+StorageEvent,temperature_c,decimal (precision pending),review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+StorageEvent,humidity_pct,decimal (precision pending),review,none,0 through 100,domain field,candidate; semantic verification pending
+StorageEvent,ref:SeedLot,typed reference to SeedLot,1,none,pin historical revision where applicable; inverse multiplicity and uniqueness require review; deletion: restrict destructive deletion while referenced; retain evidence subject to privacy and retention policy,relationship mapping; B4,candidate; semantic verification pending
+RegenerationPlan,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+RegenerationPlan,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+RegenerationPlan,state,enum,yes,none,draft>approved>executed/cancelled,domain field,candidate; semantic verification pending
+RegenerationPlan,isolation_method,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+RegenerationPlan,target_quantity,decimal (precision pending),review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+RegenerationPlan,ref:SeedLot,typed reference to SeedLot,1,none,pin historical revision where applicable; inverse multiplicity and uniqueness require review; deletion: restrict destructive deletion while referenced; retain evidence subject to privacy and retention policy,relationship mapping; B4,candidate; semantic verification pending
+RegenerationPlan,ref:regeneration planting,typed reference to Planting,0..*,none,validate endpoint scope and pinned revision where applicable; deletion: restrict or retain lawful evidence; policy review,relationship mapping; B4,candidate; semantic verification pending
+BreedingCross,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+BreedingCross,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+BreedingCross,state,enum,yes,none,planned>performed>evaluated/abandoned,domain field,candidate; semantic verification pending
+BreedingCross,cross_method,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+BreedingCross,crossed_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+BreedingCross,parentage_note,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+BreedingCross,ref:output accession,typed reference to Accession,0..*,none,validate endpoint scope and pinned revision where applicable; deletion: restrict or retain lawful evidence; policy review,relationship mapping; B4,candidate; semantic verification pending
+BreedingCross,ref:maternal accession,typed reference to Accession,0..1,none,unknown explicitly recorded; explicit unknown reason; known parentage must be evidenced; selfing may use same accession; deletion: restrict while required; retention and privacy policy apply,relationship mapping; B4,candidate; semantic verification pending
+BreedingCross,ref:paternal accession,typed reference to Accession,0..1,none,unknown explicitly recorded; explicit unknown reason; known parentage must be evidenced; selfing may use same accession; deletion: restrict while required; retention and privacy policy apply,relationship mapping; B4,candidate; semantic verification pending
+Recall,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+Recall,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+Recall,state,enum,yes,none,open>contained>closed,domain field,candidate; semantic verification pending
+Recall,reason,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Recall,issued_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Recall,released_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Recall,ref:affected lot,typed reference to SeedLot,1..*,none,validate endpoint scope and pinned revision where applicable; deletion: restrict or retain lawful evidence; policy review,relationship mapping; B4,candidate; semantic verification pending
+ConservationPriority,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+ConservationPriority,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+ConservationPriority,state,enum,yes,none,draft>approved>superseded,domain field,candidate; semantic verification pending
+ConservationPriority,priority_code,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+ConservationPriority,rationale,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+ConservationPriority,ref:Accession,typed reference to Accession,1,none,pin historical revision where applicable; inverse multiplicity and uniqueness require review; deletion: restrict destructive deletion while referenced; retain evidence subject to privacy and retention policy,relationship mapping; B4,candidate; semantic verification pending
+HealthAgent,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+HealthAgent,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+HealthAgent,state,enum,yes,none,proposed>accepted>superseded,domain field,candidate; semantic verification pending
+HealthAgent,name,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+HealthAgent,agent_kind,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+HealthAgent,ref:Taxon,typed reference to Taxon,0..1,none,pin historical revision where applicable; inverse multiplicity and uniqueness require review; deletion: restrict destructive deletion while referenced; retain evidence subject to privacy and retention policy,relationship mapping; B4,candidate; semantic verification pending
+HealthIncident,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+HealthIncident,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+HealthIncident,state,enum,yes,none,reported>investigating>resolved/reopened,domain field,candidate; semantic verification pending
+HealthIncident,detected_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+HealthIncident,severity,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+HealthIncident,ref:Planting,typed reference to Planting,1,none,pin historical revision where applicable; inverse multiplicity and uniqueness require review; deletion: restrict destructive deletion while referenced; retain evidence subject to privacy and retention policy,relationship mapping; B4,candidate; semantic verification pending
+DiagnosticAssessment,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+DiagnosticAssessment,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+DiagnosticAssessment,state,enum,yes,none,draft>reviewed>superseded,domain field,candidate; semantic verification pending
+DiagnosticAssessment,method,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+DiagnosticAssessment,confidence,decimal (precision pending),review,none,0 through 1; unknown distinct from zero,domain field,candidate; semantic verification pending
+DiagnosticAssessment,assessed_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+DiagnosticAssessment,ref:HealthIncident,typed reference to HealthIncident,1,none,pin historical revision where applicable; inverse multiplicity and uniqueness require review; deletion: restrict destructive deletion while referenced; retain evidence subject to privacy and retention policy,relationship mapping; B4,candidate; semantic verification pending
+DiagnosticAssessment,ref:candidate agent,typed reference to HealthAgent,0..*,none,validate endpoint scope and pinned revision where applicable; deletion: restrict or retain lawful evidence; policy review,relationship mapping; B4,candidate; semantic verification pending
+DiagnosticAssessment,ref:evidence,typed reference to Observation,1..*,none,validate endpoint scope and pinned revision where applicable; deletion: restrict or retain lawful evidence; policy review,relationship mapping; B4,candidate; semantic verification pending
+DiagnosticAssessment,ref:reported symptom,typed reference to Symptom,0..*,none,Role and evidence revision required; deletion: restrict or retain lawful evidence snapshot,relationship mapping; B4,candidate; semantic verification pending
+ControlGuidance,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+ControlGuidance,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+ControlGuidance,state,enum,yes,none,draft>reviewed>published>withdrawn,domain field,candidate; semantic verification pending
+ControlGuidance,title,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+ControlGuidance,method,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+ControlGuidance,ref:HealthAgent,typed reference to HealthAgent,1,none,pin historical revision where applicable; inverse multiplicity and uniqueness require review; deletion: restrict destructive deletion while referenced; retain evidence subject to privacy and retention policy,relationship mapping; B4,candidate; semantic verification pending
+TreatmentEvent,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+TreatmentEvent,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+TreatmentEvent,state,enum,yes,none,planned>performed/cancelled>corrected,domain field,candidate; semantic verification pending
+TreatmentEvent,applied_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+TreatmentEvent,label_revision,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+TreatmentEvent,applied_quantity,decimal (precision pending),review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+TreatmentEvent,ref:HealthIncident,typed reference to HealthIncident,1,none,pin historical revision where applicable; inverse multiplicity and uniqueness require review; deletion: restrict destructive deletion while referenced; retain evidence subject to privacy and retention policy,relationship mapping; B4,candidate; semantic verification pending
+TreatmentEvent,ref:applicable label decision,typed reference to RegulatoryDecision,0..1,none,validate endpoint scope and pinned revision where applicable; deletion: restrict or retain lawful evidence; policy review,relationship mapping; B4,candidate; semantic verification pending
+RiskForecast,base_uuid,UUID,yes,none,same authoritative base UUID; no second identity,base reference,candidate; semantic verification pending
+RiskForecast,hazard_kind,string/text,review,none,validate against domain contract; no implicit default,extension field,candidate; semantic verification pending
+RiskForecast,probability,decimal (precision pending),review,none,0 through 1; unknown distinct from zero,extension field,candidate; semantic verification pending
+RiskForecast,ref:Location,typed reference to Location,1,none,pin historical revision where applicable; inverse multiplicity and uniqueness require review; deletion: restrict destructive deletion while referenced; retain evidence subject to privacy and retention policy,relationship mapping; B4,candidate; semantic verification pending
+RiskForecast,ref:HealthAgent,typed reference to HealthAgent,1,none,pin historical revision where applicable; inverse multiplicity and uniqueness require review; deletion: restrict destructive deletion while referenced; retain evidence subject to privacy and retention policy,relationship mapping; B4,candidate; semantic verification pending
+RiskForecast,ref:Forecast,typed reference to Forecast,1,none,pin historical revision where applicable; inverse multiplicity and uniqueness require review; deletion: restrict destructive deletion while referenced; retain evidence subject to privacy and retention policy,relationship mapping; B4,candidate; semantic verification pending
+ProductionTarget,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+ProductionTarget,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+ProductionTarget,state,enum,yes,none,draft>active>superseded,domain field,candidate; semantic verification pending
+ProductionTarget,target_quantity,decimal (precision pending),review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+ProductionTarget,period_start,date,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+ProductionTarget,period_end,date,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+ProductionTarget,ref:Organization,typed reference to Organization,0..1,none,pin historical revision where applicable; inverse multiplicity and uniqueness require review; deletion: restrict destructive deletion while referenced; retain evidence subject to privacy and retention policy,relationship mapping; B4,candidate; semantic verification pending
+ProductionTarget,ref:household principal,typed reference to ResourceRole,1,none,validate endpoint scope and pinned revision where applicable; deletion: restrict or retain lawful evidence; policy review,relationship mapping; B4,candidate; semantic verification pending
+ProductionPlan,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+ProductionPlan,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+ProductionPlan,state,enum,yes,none,draft>approved>superseded,domain field,candidate; semantic verification pending
+ProductionPlan,assumptions,structured typed data (schema pending),review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+ProductionPlan,planned_quantity,decimal (precision pending),review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+ProductionPlan,ref:Garden,typed reference to Garden,1,none,pin historical revision where applicable; inverse multiplicity and uniqueness require review; deletion: restrict destructive deletion while referenced; retain evidence subject to privacy and retention policy,relationship mapping; B4,candidate; semantic verification pending
+ProductionPlan,ref:forecast run,typed reference to Forecast,0..*,none,Pin exact runs; required for forecast-based plan; deletion: restrict or retain lawful evidence snapshot,relationship mapping; B4,candidate; semantic verification pending
+StorageCapacity,base_uuid,UUID,yes,none,same authoritative base UUID; no second identity,base reference,candidate; semantic verification pending
+StorageCapacity,capacity,decimal (precision pending),review,none,validate against domain contract; no implicit default,extension field,candidate; semantic verification pending
+StorageCapacity,capacity_basis,string/text,review,none,validate against domain contract; no implicit default,extension field,candidate; semantic verification pending
+StorageCapacity,ref:InfrastructureAsset,typed reference to InfrastructureAsset,1,none,pin historical revision where applicable; inverse multiplicity and uniqueness require review; deletion: restrict destructive deletion while referenced; retain evidence subject to privacy and retention policy,relationship mapping; B4,candidate; semantic verification pending
+CostEvent,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+CostEvent,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+CostEvent,state,enum,yes,none,recorded>corrected,domain field,candidate; semantic verification pending
+CostEvent,amount_minor,integer,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+CostEvent,currency,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+CostEvent,occurred_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+CostEvent,ref:Garden,typed reference to Garden,1,none,pin historical revision where applicable; inverse multiplicity and uniqueness require review; deletion: restrict destructive deletion while referenced; retain evidence subject to privacy and retention policy,relationship mapping; B4,candidate; semantic verification pending
+MetricObservation,base_uuid,UUID,yes,none,same authoritative base UUID; no second identity,base reference,candidate; semantic verification pending
+MetricObservation,metric_code,string/text,review,none,validate against domain contract; no implicit default,extension field,candidate; semantic verification pending
+MetricObservation,ref:ResourceIdentity,typed reference to ResourceIdentity,1,none,pin historical revision where applicable; inverse multiplicity and uniqueness require review; deletion: restrict destructive deletion while referenced; retain evidence subject to privacy and retention policy,relationship mapping; B4,candidate; semantic verification pending
+MetricObservation,ref:Observation,typed reference to Observation,1,none,pin historical revision where applicable; inverse multiplicity and uniqueness require review; deletion: restrict destructive deletion while referenced; retain evidence subject to privacy and retention policy,relationship mapping; B4,candidate; semantic verification pending
+Recipe,base_uuid,UUID,yes,none,same authoritative base UUID; no second identity,base reference,candidate; semantic verification pending
+Recipe,servings,decimal (precision pending),review,none,validate against domain contract; no implicit default,extension field,candidate; semantic verification pending
+Recipe,instructions,string/text,review,none,validate against domain contract; no implicit default,extension field,candidate; semantic verification pending
+Recipe,ref:Formulation,typed reference to Formulation,1,none,pin historical revision where applicable; inverse multiplicity and uniqueness require review; deletion: restrict destructive deletion while referenced; retain evidence subject to privacy and retention policy,relationship mapping; B4,candidate; semantic verification pending
+Ingredient,base_uuid,UUID,yes,none,same authoritative base UUID; no second identity,base reference,candidate; semantic verification pending
+Ingredient,preparation,string/text,review,none,validate against domain contract; no implicit default,extension field,candidate; semantic verification pending
+Ingredient,allergen_status,string/text,review,none,validate against domain contract; no implicit default,extension field,candidate; semantic verification pending
+Ingredient,ref:Recipe,typed reference to Recipe,1,none,pin historical revision where applicable; inverse multiplicity and uniqueness require review; deletion: restrict destructive deletion while referenced; retain evidence subject to privacy and retention policy,relationship mapping; B4,candidate; semantic verification pending
+Ingredient,ref:PlantPart,typed reference to PlantPart,0..1,none,pin historical revision where applicable; inverse multiplicity and uniqueness require review; deletion: restrict destructive deletion while referenced; retain evidence subject to privacy and retention policy,relationship mapping; B4,candidate; semantic verification pending
+Ingredient,ref:base component,typed reference to FormulationComponent,1,none,validate endpoint scope and pinned revision where applicable; deletion: restrict or retain lawful evidence; policy review,relationship mapping; B4,candidate; semantic verification pending
+FoodProfile,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+FoodProfile,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+FoodProfile,state,enum,yes,none,draft>reviewed>superseded,domain field,candidate; semantic verification pending
+FoodProfile,preparation_context,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+FoodProfile,edible_basis,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+FoodProfile,ref:PlantPart,typed reference to PlantPart,1,none,pin historical revision where applicable; inverse multiplicity and uniqueness require review; deletion: restrict destructive deletion while referenced; retain evidence subject to privacy and retention policy,relationship mapping; B4,candidate; semantic verification pending
+FoodProfile,ref:Cultivar,typed reference to Cultivar,0..1,none,pin historical revision where applicable; inverse multiplicity and uniqueness require review; deletion: restrict destructive deletion while referenced; retain evidence subject to privacy and retention policy,relationship mapping; B4,candidate; semantic verification pending
+TastingReview,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+TastingReview,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+TastingReview,state,enum,yes,none,draft>published>withdrawn,domain field,candidate; semantic verification pending
+TastingReview,rating,decimal (precision pending),review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+TastingReview,notes,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+TastingReview,ref:FoodProfile,typed reference to FoodProfile,1,none,pin historical revision where applicable; inverse multiplicity and uniqueness require review; deletion: restrict destructive deletion while referenced; retain evidence subject to privacy and retention policy,relationship mapping; B4,candidate; semantic verification pending
+NutrientAssertion,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+NutrientAssertion,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+NutrientAssertion,state,enum,yes,none,submitted>validated/disputed>superseded,domain field,candidate; semantic verification pending
+NutrientAssertion,nutrient_code,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+NutrientAssertion,quantity,decimal (precision pending),review,none,nonnegative; domain-specific bounds and units apply,domain field,candidate; semantic verification pending
+NutrientAssertion,basis,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+NutrientAssertion,method,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+NutrientAssertion,ref:FoodProfile,typed reference to FoodProfile,1,none,pin historical revision where applicable; inverse multiplicity and uniqueness require review; deletion: restrict destructive deletion while referenced; retain evidence subject to privacy and retention policy,relationship mapping; B4,candidate; semantic verification pending
+NutrientAssertion,ref:Provenance,typed reference to Provenance,1..*,none,pin historical revision where applicable; inverse multiplicity and uniqueness require review; deletion: restrict destructive deletion while referenced; retain evidence subject to privacy and retention policy,relationship mapping; B4,candidate; semantic verification pending
+MealPlan,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+MealPlan,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+MealPlan,state,enum,yes,none,draft>active>superseded,domain field,candidate; semantic verification pending
+MealPlan,starts_on,date,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+MealPlan,ends_on,date,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+MealPlan,ref:Organization,typed reference to Organization,0..1,none,pin historical revision where applicable; inverse multiplicity and uniqueness require review; deletion: restrict destructive deletion while referenced; retain evidence subject to privacy and retention policy,relationship mapping; B4,candidate; semantic verification pending
+PreservationBatch,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+PreservationBatch,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+PreservationBatch,state,enum,yes,none,planned>processed>validated/rejected,domain field,candidate; semantic verification pending
+PreservationBatch,processed_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+PreservationBatch,actual_parameters,structured typed data (schema pending),review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+PreservationBatch,ref:Recipe,typed reference to Recipe,1,none,pin historical revision where applicable; inverse multiplicity and uniqueness require review; deletion: restrict destructive deletion while referenced; retain evidence subject to privacy and retention policy,relationship mapping; B4,candidate; semantic verification pending
+PreservationBatch,ref:input lot,typed reference to PantryLot,1..*,none,validate endpoint scope and pinned revision where applicable; deletion: restrict or retain lawful evidence; policy review,relationship mapping; B4,candidate; semantic verification pending
+PreservationBatch,ref:guidance revision,typed reference to SafetyGuidance,0..1,none,validate endpoint scope and pinned revision where applicable; deletion: restrict or retain lawful evidence; policy review,relationship mapping; B4,candidate; semantic verification pending
+SafetyGuidance,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+SafetyGuidance,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+SafetyGuidance,state,enum,yes,none,draft>reviewed>published>withdrawn,domain field,candidate; semantic verification pending
+SafetyGuidance,title,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+SafetyGuidance,tested_parameters,structured typed data (schema pending),review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+SafetyGuidance,source_version,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+SafetyGuidance,ref:Recipe,typed reference to Recipe,1,none,pin historical revision where applicable; inverse multiplicity and uniqueness require review; deletion: restrict destructive deletion while referenced; retain evidence subject to privacy and retention policy,relationship mapping; B4,candidate; semantic verification pending
+Conversation,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+Conversation,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+Conversation,state,enum,yes,none,active>closed>archived,domain field,candidate; semantic verification pending
+Conversation,title,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Conversation,created_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Conversation,ref:participant,typed reference to ResourceRole,2..*,none,role bound to source or explicitly named target; principal XOR; enforce TAR1 contract; preserve historical role evidence; deletion: restrict or retain lawful evidence; policy review,relationship mapping; B4,candidate; semantic verification pending
+Message,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+Message,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+Message,state,enum,yes,none,queued>sent>redacted,domain field,candidate; semantic verification pending
+Message,body,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Message,sent_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Message,ref:thread,typed reference to Conversation,1,none,participant scope; deletion: restrict while required; withdraw or redact per retention and rights policy; preserve required evidence,relationship mapping; B4,candidate; semantic verification pending
+Message,ref:sender,typed reference to Account,1,none,sender must be participant; deletion: restrict while required; withdraw or redact per retention and rights policy; preserve required evidence,relationship mapping; B4,candidate; semantic verification pending
+Mentorship,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+Mentorship,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+Mentorship,state,enum,yes,none,requested>accepted>ended,domain field,candidate; semantic verification pending
+Mentorship,starts_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Mentorship,ends_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Mentorship,ref:mentor and mentee,typed reference to Account,2,none,exactly two distinct accounts with mentor and mentee roles; mutual consent before activation; deletion: restrict while required; withdraw or redact per retention and rights policy; preserve required evidence,relationship mapping; B4,candidate; semantic verification pending
+Mentorship,ref:participant consent,typed reference to Consent,2..*,none,validate endpoint scope and pinned revision where applicable; deletion: restrict or retain lawful evidence; policy review,relationship mapping; B4,candidate; semantic verification pending
+ModerationCase,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+ModerationCase,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+ModerationCase,state,enum,yes,none,open>reviewed>resolved>appealed>closed,domain field,candidate; semantic verification pending
+ModerationCase,reason,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+ModerationCase,opened_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+ModerationCase,decision_note,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+ModerationCase,ref:subject,typed reference to ResourceIdentity,1,none,restricted evidence; deletion: restrict while required; withdraw or redact per retention and rights policy; preserve required evidence,relationship mapping; B4,candidate; semantic verification pending
+VolunteerAssignment,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+VolunteerAssignment,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+VolunteerAssignment,state,enum,yes,none,offered>accepted>completed/cancelled,domain field,candidate; semantic verification pending
+VolunteerAssignment,starts_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+VolunteerAssignment,ends_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+VolunteerAssignment,role_label,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+VolunteerAssignment,ref:event,typed reference to Event,1,none,shift capacity; deletion: restrict while required; withdraw or redact per retention and rights policy; preserve required evidence,relationship mapping; B4,candidate; semantic verification pending
+VolunteerAssignment,ref:volunteer,typed reference to Account,1,none,consent and shift uniqueness; deletion: restrict while required; withdraw or redact per retention and rights policy; preserve required evidence,relationship mapping; B4,candidate; semantic verification pending
+VolunteerAssignment,ref:assigned shift,typed reference to EventShift,1,none,validate scope and exact version where applicable; deletion: restrict or retain lawful evidence,relationship mapping; B4,candidate; semantic verification pending
+Listing,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+Listing,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+Listing,state,enum,yes,none,draft>active>paused>closed,domain field,candidate; semantic verification pending
+Listing,title,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Listing,quantity,decimal (precision pending),review,none,nonnegative; domain-specific bounds and units apply,domain field,candidate; semantic verification pending
+Listing,currency,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Listing,price_minor,integer,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Listing,ref:offered resource,typed reference to ResourceIdentity,1,none,eligibility and stock recheck; deletion: restrict while required; withdraw or redact per retention and rights policy; preserve required evidence,relationship mapping; B4,candidate; semantic verification pending
+OrderDispute,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+OrderDispute,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+OrderDispute,state,enum,yes,none,opened>investigating>resolved>appealed,domain field,candidate; semantic verification pending
+OrderDispute,reason,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+OrderDispute,opened_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+OrderDispute,resolved_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+OrderDispute,ref:disputed order,typed reference to Order,1,none,preserve transaction evidence; deletion: restrict while required; withdraw or redact per retention and rights policy; preserve required evidence,relationship mapping; B4,candidate; semantic verification pending
+Vendor,base_uuid,UUID,yes,none,same authoritative base UUID; no second identity,base reference,candidate; semantic verification pending
+Vendor,vendor_kind,string/text,review,none,validate against domain contract; no implicit default,extension field,candidate; semantic verification pending
+Vendor,ref:vendor organization,typed reference to Organization,1,none,scope and expiry; deletion: restrict while required; withdraw or redact per retention and rights policy; preserve required evidence,relationship mapping; B4,candidate; semantic verification pending
+Collection,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+Collection,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+Collection,state,enum,yes,none,active>archived,domain field,candidate; semantic verification pending
+Collection,title,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Collection,description,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Collection,audience,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Collection,ref:owner,typed reference to ResourceRole,1 active owner,none,Accountable principal; collection audience cannot broaden asset access; deletion: restrict or retain lawful evidence; policy review,relationship mapping; B4,candidate; semantic verification pending
+MediaAnnotation,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+MediaAnnotation,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+MediaAnnotation,state,enum,yes,none,draft>published>withdrawn,domain field,candidate; semantic verification pending
+MediaAnnotation,annotation_text,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+MediaAnnotation,start_seconds,decimal (precision pending),review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+MediaAnnotation,end_seconds,decimal (precision pending),review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+MediaAnnotation,ref:annotated asset,typed reference to MediaAsset,1,none,pin rendition coordinates; deletion: restrict while required; withdraw or redact per retention and rights policy; preserve required evidence,relationship mapping; B4,candidate; semantic verification pending
+ExternalMedia,base_uuid,UUID,yes,none,same authoritative base UUID; no second identity,base reference,candidate; semantic verification pending
+ExternalMedia,provider,string/text,review,none,validate against domain contract; no implicit default,extension field,candidate; semantic verification pending
+ExternalMedia,external_locator,string/text,review,none,validate against domain contract; no implicit default,extension field,candidate; semantic verification pending
+ExternalMedia,ref:asset,typed reference to MediaAsset,1,none,provider binding unique; deletion: restrict while required; withdraw or redact per retention and rights policy; preserve required evidence,relationship mapping; B4,candidate; semantic verification pending
+ExternalMedia,ref:provider,typed reference to Source,1,none,verified provider; deletion: restrict while required; withdraw or redact per retention and rights policy; preserve required evidence,relationship mapping; B4,candidate; semantic verification pending
+Channel,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+Channel,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+Channel,state,enum,yes,none,draft>active>suspended>archived,domain field,candidate; semantic verification pending
+Channel,title,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Channel,slug,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Channel,ref:owner,typed reference to ResourceRole,1,none,role bound to source or explicitly named target; principal XOR; enforce TAR1 contract; preserve historical role evidence; deletion: restrict or retain lawful evidence; policy review,relationship mapping; B4,candidate; semantic verification pending
+Series,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+Series,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+Series,state,enum,yes,none,draft>active>completed/archived,domain field,candidate; semantic verification pending
+Series,title,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Series,description,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Series,ref:channel,typed reference to Channel,1,none,series scoped to channel; deletion: restrict while required; withdraw or redact per retention and rights policy; preserve required evidence,relationship mapping; B4,candidate; semantic verification pending
+Episode,base_uuid,UUID,yes,none,same authoritative base UUID; no second identity,base reference,candidate; semantic verification pending
+Episode,episode_number,integer,review,none,validate against domain contract; no implicit default,extension field,candidate; semantic verification pending
+Episode,season_number,integer,review,none,validate against domain contract; no implicit default,extension field,candidate; semantic verification pending
+Episode,ref:series,typed reference to Series,0..1,none,unique sequence when assigned; deletion: restrict while required; withdraw or redact per retention and rights policy; preserve required evidence,relationship mapping; B4,candidate; semantic verification pending
+Episode,ref:base publication,typed reference to Publication,1,none,no duplicate publication identity; deletion: restrict while required; withdraw or redact per retention and rights policy; preserve required evidence,relationship mapping; B4,candidate; semantic verification pending
+Broadcast,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+Broadcast,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+Broadcast,state,enum,yes,none,scheduled>live>ended/cancelled,domain field,candidate; semantic verification pending
+Broadcast,scheduled_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Broadcast,started_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Broadcast,ended_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Broadcast,ref:associated publication,typed reference to Publication,1,none,archive rights separate; deletion: restrict while required; withdraw or redact per retention and rights policy; preserve required evidence,relationship mapping; B4,candidate; semantic verification pending
+Broadcast,ref:archive consent,typed reference to Consent,0..*,none,validate endpoint scope and pinned revision where applicable; deletion: restrict or retain lawful evidence; policy review,relationship mapping; B4,candidate; semantic verification pending
+EditorialDecision,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+EditorialDecision,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+EditorialDecision,state,enum,yes,none,recorded>superseded,domain field,candidate; semantic verification pending
+EditorialDecision,decision,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+EditorialDecision,decided_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+EditorialDecision,rationale,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+EditorialDecision,ref:reviewed revision,typed reference to Publication,1,none,immutable exact revision decision; deletion: restrict while required; withdraw or redact per retention and rights policy; preserve required evidence,relationship mapping; B4,candidate; semantic verification pending
+EditorialDecision,ref:approved revision,typed reference to Revision,1,none,Exact publication revision and component rights manifest; deletion: restrict or retain lawful evidence; policy review,relationship mapping; B4,candidate; semantic verification pending
+Syndication,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+Syndication,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+Syndication,state,enum,yes,none,pending>active>paused/revoked,domain field,candidate; semantic verification pending
+Syndication,destination,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Syndication,external_identifier,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Syndication,published_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Syndication,ref:source channel,typed reference to Channel,1,none,destination unique per active binding; deletion: restrict while required; withdraw or redact per retention and rights policy; preserve required evidence,relationship mapping; B4,candidate; semantic verification pending
+Sponsorship,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+Sponsorship,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+Sponsorship,state,enum,yes,none,proposed>approved>active>ended,domain field,candidate; semantic verification pending
+Sponsorship,disclosure,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Sponsorship,starts_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Sponsorship,ends_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Sponsorship,ref:sponsored publication,typed reference to Publication,1,none,disclosure required; deletion: restrict while required; withdraw or redact per retention and rights policy; preserve required evidence,relationship mapping; B4,candidate; semantic verification pending
+Sponsorship,ref:commercial agreement,typed reference to Agreement,1,none,validate endpoint scope and pinned revision where applicable; deletion: restrict or retain lawful evidence; policy review,relationship mapping; B4,candidate; semantic verification pending
+Course,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+Course,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+Course,state,enum,yes,none,draft>reviewed>released>retired,domain field,candidate; semantic verification pending
+Course,title,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Course,learning_objectives,structured typed data (schema pending),review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Lesson,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+Lesson,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+Lesson,state,enum,yes,none,draft>released>superseded,domain field,candidate; semantic verification pending
+Lesson,title,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Lesson,body,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Lesson,sequence,integer,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Lesson,ref:curriculum,typed reference to Course,1,none,pin course revision; deletion: restrict destructive deletion while required evidence or active references exist; apply ADR06 and holds,relationship mapping; B4,candidate; semantic verification pending
+Assessment,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+Assessment,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+Assessment,state,enum,yes,none,draft>approved>released>retired,domain field,candidate; semantic verification pending
+Assessment,title,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Assessment,rubric,structured typed data (schema pending),review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Assessment,ref:lesson,typed reference to Lesson,0..1,none,course-wide assessment allowed; course link missing; deletion: restrict destructive deletion while required evidence or active references exist; apply ADR06 and holds,relationship mapping; B4,candidate; semantic verification pending
+Enrollment,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+Enrollment,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+Enrollment,state,enum,yes,none,pending>active>completed/withdrawn,domain field,candidate; semantic verification pending
+Enrollment,enrolled_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Enrollment,completed_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Enrollment,ref:curriculum,typed reference to Course,1,none,pin offering and revision; deletion: restrict destructive deletion while required evidence or active references exist; apply ADR06 and holds,relationship mapping; B4,candidate; semantic verification pending
+Enrollment,ref:learner,typed reference to Account,1,none,one active enrollment per offering; deletion: restrict destructive deletion while required evidence or active references exist; apply ADR06 and holds,relationship mapping; B4,candidate; semantic verification pending
+Enrollment,ref:course revision,typed reference to Revision,1,none,validate endpoint scope and pinned revision where applicable; deletion: restrict or retain lawful evidence; policy review,relationship mapping; B4,candidate; semantic verification pending
+Credential,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+Credential,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+Credential,state,enum,yes,none,pending>verified/rejected>expired/revoked,domain field,candidate; semantic verification pending
+Credential,credential_code,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Credential,issued_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Credential,expires_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Credential,revoked_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Credential,ref:recipient,typed reference to Account,1,none,"recipient identity verified; Credential pins issuer, achievement criteria revision and issuance evidence; verify issuer trust and revocation at query time; unknown status is not valid.; deletion: restrict destructive deletion while required evidence or active references exist; apply ADR06 and holds",relationship mapping; B4,candidate; semantic verification pending
+Credential,ref:issuer,typed reference to Organization,1,none,"issuer authority verified; Credential pins issuer, achievement criteria revision and issuance evidence; verify issuer trust and revocation at query time; unknown status is not valid.; deletion: restrict destructive deletion while required evidence or active references exist; apply ADR06 and holds",relationship mapping; B4,candidate; semantic verification pending
+Credential,ref:verification evidence,typed reference to Provenance,1..*,none,"validate endpoint scope and pinned revision where applicable; Credential pins issuer, achievement criteria revision and issuance evidence; verify issuer trust and revocation at query time; unknown status is not valid.; deletion: restrict or retain lawful evidence; policy review",relationship mapping; B4,candidate; semantic verification pending
+Cohort,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+Cohort,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+Cohort,state,enum,yes,none,planned>open>closed>archived,domain field,candidate; semantic verification pending
+Cohort,title,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Cohort,starts_on,date,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Cohort,ends_on,date,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Cohort,ref:curriculum,typed reference to Course,1,none,pin offering revision; deletion: restrict destructive deletion while required evidence or active references exist; apply ADR06 and holds,relationship mapping; B4,candidate; semantic verification pending
+Cohort,ref:host,typed reference to Organization,0..1,none,personal host alternative unresolved; deletion: restrict destructive deletion while required evidence or active references exist; apply ADR06 and holds,relationship mapping; B4,candidate; semantic verification pending
+Cohort,ref:instructor and learner,typed reference to ResourceRole,0..*,none,validate endpoint scope and pinned revision where applicable; deletion: restrict or retain lawful evidence; policy review,relationship mapping; B4,candidate; semantic verification pending
+ResearchProject,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+ResearchProject,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+ResearchProject,state,enum,yes,none,proposed>approved>active>suspended/completed>archived,domain field,candidate; semantic verification pending
+ResearchProject,title,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+ResearchProject,purpose,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+ResearchProject,ref:sponsor,typed reference to Organization,0..*,none,named lead and partner roles required; deletion: restrict destructive deletion while required evidence or active references exist; apply ADR06 and holds,relationship mapping; B4,candidate; semantic verification pending
+ResearchProject,ref:participation consent,typed reference to Consent,0..*,none,validate endpoint scope and pinned revision where applicable; deletion: restrict or retain lawful evidence; policy review,relationship mapping; B4,candidate; semantic verification pending
+Experiment,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+Experiment,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+Experiment,state,enum,yes,none,designed>approved>running>completed/aborted,domain field,candidate; semantic verification pending
+Experiment,title,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Experiment,randomization_method,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Experiment,random_seed,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Experiment,ref:parent project,typed reference to ResearchProject,1,none,project scope required; deletion: restrict destructive deletion while required evidence or active references exist; apply ADR06 and holds,relationship mapping; B4,candidate; semantic verification pending
+Treatment,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+Treatment,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+Treatment,state,enum,yes,none,draft>assigned>retired,domain field,candidate; semantic verification pending
+Treatment,title,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Treatment,parameters,structured typed data (schema pending),review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Treatment,ref:design,typed reference to Experiment,1,none,code unique within design revision; deletion: restrict destructive deletion while required evidence or active references exist; apply ADR06 and holds,relationship mapping; B4,candidate; semantic verification pending
+ExperimentalPlot,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+ExperimentalPlot,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+ExperimentalPlot,state,enum,yes,none,allocated>active>closed,domain field,candidate; semantic verification pending
+ExperimentalPlot,plot_code,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+ExperimentalPlot,ref:design,typed reference to Experiment,1,none,allocation unique per design; deletion: restrict destructive deletion while required evidence or active references exist; apply ADR06 and holds,relationship mapping; B4,candidate; semantic verification pending
+ExperimentalPlot,ref:physical plot,typed reference to GrowingSpace,1,none,owner permission and interval required; deletion: restrict destructive deletion while required evidence or active references exist; apply ADR06 and holds,relationship mapping; B4,candidate; semantic verification pending
+ExperimentalPlot,ref:assigned treatment,typed reference to Treatment,0..1,none,validate endpoint scope and pinned revision where applicable; deletion: restrict or retain lawful evidence; policy review,relationship mapping; B4,candidate; semantic verification pending
+Protocol,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+Protocol,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+Protocol,state,enum,yes,none,draft>approved>superseded/withdrawn,domain field,candidate; semantic verification pending
+Protocol,title,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Protocol,method,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Protocol,version,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Protocol,ref:parent project,typed reference to ResearchProject,1,none,version unique within protocol; deletion: restrict destructive deletion while required evidence or active references exist; apply ADR06 and holds,relationship mapping; B4,candidate; semantic verification pending
+Protocol,ref:supersedes,typed reference to Protocol,0..1,none,validate endpoint scope and pinned revision where applicable; reject self-reference and directed cycles; validate under concurrent writes; deletion: restrict or retain lawful evidence; policy review,relationship mapping; B4,candidate; semantic verification pending
+ResearchObservation,base_uuid,UUID,yes,none,same authoritative base UUID; no second identity,base reference,candidate; semantic verification pending
+ResearchObservation,protocol_variable,string/text,review,none,validate against domain contract; no implicit default,extension field,candidate; semantic verification pending
+ResearchObservation,ref:method,typed reference to Protocol,1,none,exact approved version; deletion: restrict destructive deletion while required evidence or active references exist; apply ADR06 and holds,relationship mapping; B4,candidate; semantic verification pending
+ResearchObservation,ref:sample plot,typed reference to ExperimentalPlot,0..1,none,nonplot observations permitted; deletion: restrict destructive deletion while required evidence or active references exist; apply ADR06 and holds,relationship mapping; B4,candidate; semantic verification pending
+ResearchObservation,ref:base observation,typed reference to Observation,1,none,shared identity; no duplicate measurement metadata; deletion: restrict destructive deletion while required evidence or active references exist; apply ADR06 and holds,relationship mapping; B4,candidate; semantic verification pending
+ResearchDataset,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+ResearchDataset,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+ResearchDataset,state,enum,yes,none,assembled>reviewed>released>withdrawn,domain field,candidate; semantic verification pending
+ResearchDataset,transform_version,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+ResearchDataset,digest,string/text,review,none,SHA-256 hex digest; verify against referenced bytes,domain field,candidate; semantic verification pending
+ResearchDataset,disclosure_status,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+ResearchDataset,ref:source project,typed reference to ResearchProject,1..*,none,manifest pins sources; junction required; deletion: restrict destructive deletion while required evidence or active references exist; apply ADR06 and holds,relationship mapping; B4,candidate; semantic verification pending
+ResearchDataset,ref:source revisions,typed reference to Revision,1..*,none,validate endpoint scope and pinned revision where applicable; deletion: restrict or retain lawful evidence; policy review,relationship mapping; B4,candidate; semantic verification pending
+Partnership,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+Partnership,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+Partnership,state,enum,yes,none,proposed>active>expired/terminated,domain field,candidate; semantic verification pending
+Partnership,title,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Partnership,scope,structured typed data (schema pending),review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Partnership,starts_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Partnership,ends_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Partnership,ref:partner,typed reference to Organization,2..*,none,distinct parties and signatures; deletion: restrict destructive deletion while required evidence or active references exist; apply ADR06 and holds,relationship mapping; B4,candidate; semantic verification pending
+Partnership,ref:signatory,typed reference to ResourceRole,2..*,none,validate endpoint scope and pinned revision where applicable; deletion: restrict or retain lawful evidence; policy review,relationship mapping; B4,candidate; semantic verification pending
+ExportRequest,base_uuid,UUID,yes,none,same authoritative base UUID; no second identity,base reference,candidate; semantic verification pending
+ExportRequest,format,string/text,review,none,validate against domain contract; no implicit default,extension field,candidate; semantic verification pending
+ExportRequest,requested_scope,structured typed data (schema pending),review,none,validate against domain contract; no implicit default,extension field,candidate; semantic verification pending
+ExportRequest,ref:requester,typed reference to Account,1,none,represented scope separate; deletion: restrict destructive deletion while required evidence or active references exist; apply ADR06 and holds,relationship mapping; B4,candidate; semantic verification pending
+ExportRequest,ref:represented principal,typed reference to ResourceRole,1,none,validate endpoint scope and pinned revision where applicable; deletion: restrict or retain lawful evidence; policy review,relationship mapping; B4,candidate; semantic verification pending
+ExportArtifact,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+ExportArtifact,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+ExportArtifact,state,enum,yes,none,generated>available>expired/revoked>purged,domain field,candidate; semantic verification pending
+ExportArtifact,digest,string/text,review,none,SHA-256 hex digest; verify against referenced bytes,domain field,candidate; semantic verification pending
+ExportArtifact,storage_locator,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+ExportArtifact,expires_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+ExportArtifact,ref:generation request,typed reference to ExportRequest,1,none,"format and digest unique per request; Export pins requester, represented principal, scope and format; reauthorize each component at generation and delivery; manifest records omissions and source rights; expire artifact after seven days.; deletion: restrict destructive deletion while required evidence or active references exist; apply ADR06 and holds",relationship mapping; B4,candidate; semantic verification pending
+StorageConnection,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+StorageConnection,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+StorageConnection,state,enum,yes,none,pending>verified>active>revoked/failed,domain field,candidate; semantic verification pending
+StorageConnection,provider,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+StorageConnection,endpoint,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+StorageConnection,credential_reference,string/text,review,none,opaque secret manager reference; never store secret value,domain field,candidate; semantic verification pending
+StorageConnection,ref:authorizing actor,typed reference to Account,1,none,organization scope separate; deletion: restrict destructive deletion while required evidence or active references exist; apply ADR06 and holds,relationship mapping; B4,candidate; semantic verification pending
+BackupArchive,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+BackupArchive,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+BackupArchive,state,enum,yes,none,creating>verified/failed>expired>purged,domain field,candidate; semantic verification pending
+BackupArchive,digest,string/text,review,none,SHA-256 hex digest; verify against referenced bytes,domain field,candidate; semantic verification pending
+BackupArchive,snapshot_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+BackupArchive,key_reference,string/text,review,none,opaque secret manager reference; never store secret value,domain field,candidate; semantic verification pending
+BackupArchive,storage_locator,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+BackupArchive,ref:policy,typed reference to BackupPolicy,1,none,"pin policy revision; Backup manifest pins parent digest, snapshot boundary, object hashes and external encryption key reference; verify chain closure and decryptability; never store plaintext keys in archive.; deletion: restrict destructive deletion while required evidence or active references exist; apply ADR06 and holds",relationship mapping; B4,candidate; semantic verification pending
+BackupArchive,ref:parent archive,typed reference to BackupArchive,0..1,none,"validate endpoint scope and pinned revision where applicable; reject self-reference and directed cycles; validate under concurrent writes; Backup manifest pins parent digest, snapshot boundary, object hashes and external encryption key reference; verify chain closure and decryptability; never store plaintext keys in archive.; deletion: restrict or retain lawful evidence; policy review",relationship mapping; B4,candidate; semantic verification pending
+RestoreRun,base_uuid,UUID,yes,none,same authoritative base UUID; no second identity,base reference,candidate; semantic verification pending
+RestoreRun,preview_digest,string/text,review,none,SHA-256 hex digest; verify against referenced bytes,extension field,candidate; semantic verification pending
+RestoreRun,target_revision,string/text,review,none,validate against domain contract; no implicit default,extension field,candidate; semantic verification pending
+RestoreRun,ref:restore source,typed reference to BackupArchive,1..*,none,"ordered verified chain required; Restore into isolated staging; preview pins manifest digest, target revision tokens and conflict decisions; commit requires unchanged target or new preview; atomic cutover with rollback checkpoint.; deletion: restrict destructive deletion while required evidence or active references exist; apply ADR06 and holds",relationship mapping; B4,candidate; semantic verification pending
+RestoreRun,ref:approved manifest,typed reference to ArchiveManifest,1..*,none,"validate endpoint scope and pinned revision where applicable; Restore into isolated staging; preview pins manifest digest, target revision tokens and conflict decisions; commit requires unchanged target or new preview; atomic cutover with rollback checkpoint.; deletion: restrict or retain lawful evidence; policy review",relationship mapping; B4,candidate; semantic verification pending
+RetentionHold,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+RetentionHold,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+RetentionHold,state,enum,yes,none,issued>active>released,domain field,candidate; semantic verification pending
+RetentionHold,reason,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+RetentionHold,starts_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+RetentionHold,released_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+RetentionHold,ref:protected subject,typed reference to ResourceIdentity,1..*,none,scope expansion audited; deletion: restrict destructive deletion while required evidence or active references exist; apply ADR06 and holds,relationship mapping; B4,candidate; semantic verification pending
+RetentionHold,ref:issuing authority,typed reference to ResourceRole,1,none,validate endpoint scope and pinned revision where applicable; deletion: restrict or retain lawful evidence; policy review,relationship mapping; B4,candidate; semantic verification pending
+IntegrationConnection,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+IntegrationConnection,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+IntegrationConnection,state,enum,yes,none,pending>verified>active>suspended/revoked,domain field,candidate; semantic verification pending
+IntegrationConnection,provider,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+IntegrationConnection,credential_reference,string/text,review,none,opaque secret manager reference; never store secret value,domain field,candidate; semantic verification pending
+IntegrationConnection,scope,structured typed data (schema pending),review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+IntegrationConnection,ref:authorizing actor,typed reference to Account,1,none,organization scope separate; deletion: restrict destructive deletion while required evidence or active references exist; apply ADR06 and holds,relationship mapping; B4,candidate; semantic verification pending
+SyncJob,base_uuid,UUID,yes,none,same authoritative base UUID; no second identity,base reference,candidate; semantic verification pending
+SyncJob,cursor,string/text,review,none,validate against domain contract; no implicit default,extension field,candidate; semantic verification pending
+SyncJob,origin_client,string/text,review,none,validate against domain contract; no implicit default,extension field,candidate; semantic verification pending
+SyncJob,ref:connection,typed reference to IntegrationConnection,1,none,batch key unique within direction; Origin namespace plus UUID identifies remote object; mutations carry expected revision and idempotency key; retain tombstones for supported offline window; older clients require full resync.; deletion: restrict destructive deletion while required evidence or active references exist; apply ADR06 and holds,relationship mapping; B4,candidate; semantic verification pending
+Webhook,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+Webhook,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+Webhook,state,enum,yes,none,pending>active>paused/revoked,domain field,candidate; semantic verification pending
+Webhook,endpoint,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Webhook,event_types,structured typed data (schema pending),review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Webhook,secret_reference,string/text,review,none,opaque secret manager reference; never store secret value,domain field,candidate; semantic verification pending
+Webhook,ref:connection,typed reference to IntegrationConnection,1,none,verified destination and event scope; deletion: restrict destructive deletion while required evidence or active references exist; apply ADR06 and holds,relationship mapping; B4,candidate; semantic verification pending
+ClientRegistration,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+ClientRegistration,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+ClientRegistration,state,enum,yes,none,registered>active>revoked,domain field,candidate; semantic verification pending
+ClientRegistration,client_kind,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+ClientRegistration,revoked_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+ClientRegistration,ref:authorized user,typed reference to Account,1,none,revocation invalidates sessions; deletion: restrict destructive deletion while required evidence or active references exist; apply ADR06 and holds,relationship mapping; B4,candidate; semantic verification pending
+AssistantSession,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+AssistantSession,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+AssistantSession,state,enum,yes,none,opened>active>closed>expired,domain field,candidate; semantic verification pending
+AssistantSession,purpose,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+AssistantSession,started_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+AssistantSession,ended_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+AssistantSession,ref:requester,typed reference to Account,1,none,purpose and scope restricted; deletion: restrict destructive deletion while required evidence or active references exist; apply ADR06 and holds,relationship mapping; B4,candidate; semantic verification pending
+AssistantSession,ref:authorized evidence,typed reference to ResourceIdentity,0..*,none,validate endpoint scope and pinned revision where applicable; deletion: restrict or retain lawful evidence; policy review,relationship mapping; B4,candidate; semantic verification pending
+Notebook,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+Notebook,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+Notebook,state,enum,yes,none,active>archived>purged,domain field,candidate; semantic verification pending
+Notebook,title,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Notebook,ref:owner actor,typed reference to Account,1,none,organization ownership alternative pending; deletion: restrict destructive deletion while required evidence or active references exist; apply ADR06 and holds,relationship mapping; B4,candidate; semantic verification pending
+Notebook,ref:owner,typed reference to ResourceRole,1,none,validate endpoint scope and pinned revision where applicable; deletion: restrict or retain lawful evidence; policy review,relationship mapping; B4,candidate; semantic verification pending
+Note,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+Note,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+Note,state,enum,yes,none,draft>saved>archived>purged,domain field,candidate; semantic verification pending
+Note,body,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Note,ref:parent notebook,typed reference to Notebook,1,none,note revision pinned; deletion: restrict destructive deletion while required evidence or active references exist; apply ADR06 and holds,relationship mapping; B4,candidate; semantic verification pending
+SupportCase,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+SupportCase,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+SupportCase,state,enum,yes,none,opened>assigned>resolved>closed; reopen with reason,domain field,candidate; semantic verification pending
+SupportCase,subject,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+SupportCase,opened_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+SupportCase,closed_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+SupportCase,ref:requester,typed reference to Account,0..1,none,allow anonymized requester; assigned agent separate; deletion: restrict while required evidence remains; apply resource retention and privacy policy,relationship mapping; B4,candidate; semantic verification pending
+SupportCase,ref:assigned agent,typed reference to ResourceRole,0..*,none,role bound to source or explicitly named target; principal XOR; enforce TAR1 contract; preserve historical role evidence; deletion: restrict or retain lawful evidence; policy review,relationship mapping; B4,candidate; semantic verification pending
+SystemIncident,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+SystemIncident,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+SystemIncident,state,enum,yes,none,detected>triaged>mitigated>resolved>reviewed,domain field,candidate; semantic verification pending
+SystemIncident,severity,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+SystemIncident,detected_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+SystemIncident,resolved_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+SystemIncident,ref:affected resources,typed reference to ResourceIdentity,0..*,none,validate endpoint scope and pinned revision where applicable; deletion: restrict or retain lawful evidence; policy review,relationship mapping; B4,candidate; semantic verification pending
+NotificationPreference,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+NotificationPreference,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+NotificationPreference,state,enum,yes,none,enabled>disabled; version changes,domain field,candidate; semantic verification pending
+NotificationPreference,purpose,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+NotificationPreference,channel,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+NotificationPreference,enabled,boolean,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+NotificationPreference,ref:subject,typed reference to Account,1,none,unique channel and purpose per account; deletion: restrict while required evidence remains; apply resource retention and privacy policy,relationship mapping; B4,candidate; semantic verification pending
+PartnerAccess,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+PartnerAccess,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+PartnerAccess,state,enum,yes,none,requested>approved>active>expired/revoked,domain field,candidate; semantic verification pending
+PartnerAccess,scope,structured typed data (schema pending),review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+PartnerAccess,expires_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+PartnerAccess,credential_reference,string/text,review,none,opaque secret manager reference; never store secret value,domain field,candidate; semantic verification pending
+PartnerAccess,ref:partner,typed reference to Organization,1,none,scope and expiry required; deletion: restrict while required evidence remains; apply resource retention and privacy policy,relationship mapping; B4,candidate; semantic verification pending
+PartnerAccess,ref:credential,typed reference to SecurityCredential,0..*,none,validate endpoint scope and pinned revision where applicable; deletion: restrict or retain lawful evidence; policy review,relationship mapping; B4,candidate; semantic verification pending
+Release,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+Release,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+Release,state,enum,yes,none,candidate>verified>approved>deployed/withdrawn,domain field,candidate; semantic verification pending
+Release,version,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Release,artifact_digest,string/text,review,none,SHA-256 hex digest; verify against referenced bytes,domain field,candidate; semantic verification pending
+Release,released_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Release,ref:acceptance evidence,typed reference to TestRun,1..*,none,validate endpoint scope and pinned revision where applicable; deletion: restrict or retain lawful evidence; policy review,relationship mapping; B4,candidate; semantic verification pending
+Release,ref:approver,typed reference to ResourceRole,0..*,none,validate endpoint scope and pinned revision where applicable; deletion: restrict or retain lawful evidence; policy review,relationship mapping; B4,candidate; semantic verification pending
+Formulation,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+Formulation,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+Formulation,state,enum,yes,none,draft>validated>released>superseded,domain field,candidate; semantic verification pending
+Formulation,title,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Formulation,basis,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Formulation,yield_quantity,decimal (precision pending),review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Formulation,ref:yield unit,typed reference to Unit,0..1,none,required for quantitative yield; deletion: restrict deletion of used unit,relationship mapping; B4,candidate; semantic verification pending
+Formulation,ref:current revision,typed reference to Revision,1,none,must belong to same formulation; deletion: restrict deletion of current revision,relationship mapping; B4,candidate; semantic verification pending
+OrganizationAffiliation,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+OrganizationAffiliation,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+OrganizationAffiliation,state,enum,yes,none,proposed>accepted>ended,domain field,candidate; semantic verification pending
+OrganizationAffiliation,affiliation_kind,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+OrganizationAffiliation,starts_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+OrganizationAffiliation,ends_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+OrganizationAffiliation,ref:source,typed reference to Organization,1,none,distinct organizations; typed direction; deletion: end affiliation; preserve history,relationship mapping; B4,candidate; semantic verification pending
+OrganizationAffiliation,ref:target,typed reference to Organization,1,none,distinct organizations; typed direction; deletion: end affiliation; preserve history,relationship mapping; B4,candidate; semantic verification pending
+Jurisdiction,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+Jurisdiction,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+Jurisdiction,state,enum,yes,none,proposed>verified>superseded,domain field,candidate; semantic verification pending
+Jurisdiction,code,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Jurisdiction,name,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Jurisdiction,jurisdiction_kind,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+Jurisdiction,ref:boundary,typed reference to Location,0..1,none,unknown boundary explicitly marked; deletion: retain historical boundary version,relationship mapping; B4,candidate; semantic verification pending
+RegulatoryRule,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+RegulatoryRule,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+RegulatoryRule,state,enum,yes,none,draft>verified>effective>superseded/expired,domain field,candidate; semantic verification pending
+RegulatoryRule,rule_code,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+RegulatoryRule,effective_from,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+RegulatoryRule,effective_until,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+RegulatoryRule,rule_text,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+RegulatoryRule,ref:applicable jurisdiction,typed reference to Jurisdiction,1,none,pin jurisdiction version; deletion: restrict deletion of referenced jurisdiction,relationship mapping; B4,candidate; semantic verification pending
+RegulatoryRule,ref:legal evidence,typed reference to Source,1,none,pin source and effective dates; deletion: preserve source evidence,relationship mapping; B4,candidate; semantic verification pending
+IndividualPlant,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+IndividualPlant,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+IndividualPlant,state,enum,yes,none,established>ended,domain field,candidate; semantic verification pending
+IndividualPlant,plant_identifier,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+IndividualPlant,established_at,UTC datetime,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+IndividualPlant,ref:Planting,typed reference to Planting,1,none,same authorized scope; pin revision where historical; deletion: restrict destructive deletion; preserve history subject to retention and privacy,relationship mapping; B4,candidate; semantic verification pending
+FormulationComponent,uuid,UUID,yes,none,unique immutable native UUID,Drupal native,candidate; semantic verification pending
+FormulationComponent,revision_id,native revision identifier,conditional,none,pin approved historical references; revisionability per lifecycle,Drupal native,candidate; semantic verification pending
+FormulationComponent,state,enum,yes,none,draft>committed>superseded,domain field,candidate; semantic verification pending
+FormulationComponent,quantity,decimal (precision pending),review,none,nonnegative; domain-specific bounds and units apply,domain field,candidate; semantic verification pending
+FormulationComponent,basis,string/text,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+FormulationComponent,sequence,integer,review,none,validate against domain contract; no implicit default,domain field,candidate; semantic verification pending
+FormulationComponent,ref:parent formulation,typed reference to Formulation,1,none,pin parent revision; deletion: purge only with eligible parent revision,relationship mapping; B4,candidate; semantic verification pending
+FormulationComponent,ref:quantity unit,typed reference to Unit,1,none,dimension compatible; count uses explicit unit; deletion: restrict deletion of used unit,relationship mapping; B4,candidate; semantic verification pending
+FormulationComponent,ref:material identity,typed reference to ResourceIdentity,1,none,typed material; compatible dimension; deletion: restrict while required; retention and privacy policy apply,relationship mapping; B4,candidate; semantic verification pending
